@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Solid State | Triumph &amp; Disaster 2</title>
+        <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="../assets/css/ionicons.min.css">
+        <link href="https://fonts.googleapis.com/css?family=Istok+Web:400,400i,700,700i" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=PT+Sans" rel="stylesheet">
+        <link href="../assets/css/main.css?v=project-copy-spacing-2" rel="stylesheet">
+        <style>
+        body, .body-content { margin: 0; background-color: #f2f2f0; }
+        .navbar-solid-state {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: transparent;
+            color: #fff;
+        }
+        .navbar-solid-state.hidden {
+            display: block !important;
+            visibility: visible !important;
+        }
+        .navbar-solid-state .header-links {
+            padding: 20px 40px;
+        }
+        .navbar-solid-state .header-spread {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar-solid-state a {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .navbar-solid-state a:hover {
+            color: #000;
+        }
+        .navbar-solid-state,
+        .homepage-projects-title,
+        .homepage-projects-title .top-copy,
+        .homepage-projects-title .bottom-copy {
+            cursor: default;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        .homepage-projects-title,
+        .homepage-projects-title .top-copy,
+        .homepage-projects-title .bottom-copy {
+            color: #fff !important;
+        }
+        .image-header {
+            width: 100%;
+            height: 100vh;
+        }
+        .project-details-section,
+        .project-description-section,
+        .similar-projects h2,
+        .similar-projects-all {
+            color: #000;
+            font-family: 'Proto Grotesk Regular', 'Proto Grotesk', sans-serif;
+            font-size: clamp(14px, 2.4cqw, 34px);
+            line-height: 1.25;
+        }
+        .project-details-section {
+            width: calc(100% - 12mm);
+            height: auto;
+            min-height: 0;
+            padding-bottom: max(0px, calc(70vh - 12mm - 11.25em));
+            margin: 6mm;
+            box-sizing: border-box;
+            container-type: inline-size;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            align-content: start;
+        }
+        .project-details-column {
+            min-width: 0;
+        }
+        .project-details-label {
+            display: block;
+            margin: 0;
+            color: #777;
+        }
+        .project-details-client {
+            font-size: calc(1em + 5px);
+        }
+        .project-details-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        @media (max-width: 700px) {
+            .project-details-section {
+                grid-template-columns: 1fr 1fr;
+                align-content: start;
+            }
+            .project-details-client-column {
+                grid-column: 1 / -1;
+            }
+        }
+        .project-copy-section {
+            width: calc(100% - 12mm);
+            height: calc(75vh - 9mm);
+            min-height: calc(75vh - 9mm);
+            margin: 6mm;
+            box-sizing: border-box;
+            container-type: inline-size;
+            padding: 0;
+            background-color: #f2f2f0;
+            color: #000;
+        }
+        .project-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            font-family: 'Proto Grotesk Regular', 'Proto Grotesk', sans-serif;
+            font-size: calc(clamp(11px, min(4cqw, 7vh - 0.84mm), 75px) + 8px);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+        .project-copy span {
+            display: block;
+            text-align: left;
+            text-align-last: left;
+        }
+        @media (min-width: 768px) {
+            .project-copy-section {
+                height: auto;
+            }
+            .project-copy {
+                height: auto;
+                min-height: calc(75vh - 9mm);
+            }
+        }
+        .project-image-gallery {
+            margin: 6mm 6mm 10px;
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .project-image-gallery figure {
+            min-width: 0;
+            margin: 0;
+            grid-column: span 6;
+        }
+        .project-image-gallery .three-up-image {
+            grid-column: span 4;
+        }
+        .project-image-gallery .four-up-image {
+            grid-column: span 3;
+        }
+        .project-image-gallery .landscape-image {
+            grid-column: 1 / -1;
+        }
+        .project-image-gallery .proportional-images {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 0.79788fr 0.75fr 0.5625fr;
+            gap: 12px;
+        }
+        .project-image-gallery .proportional-images figure {
+            grid-column: auto;
+        }
+        .project-image-gallery .aligned-image-pair {
+            grid-column: 1 / -1;
+            display: grid;
+            gap: 12px;
+        }
+        .project-image-gallery .aligned-image-pair figure {
+            grid-column: auto;
+        }
+        .project-image-gallery img,
+        .project-image-gallery video {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .project-image-gallery video {
+            aspect-ratio: 3 / 4;
+        }
+        .project-image-gallery .landscape-image video,
+        .project-image-gallery .aligned-image-pair video {
+            aspect-ratio: auto;
+        }
+        .project-description-section {
+            margin: 0 6mm 4px;
+            display: grid;
+            grid-template-columns: minmax(0, calc(66.6667% + 3px)) minmax(0, 1fr);
+            font-size: calc(clamp(14px, 2.4cqw, 34px) - 8px);
+        }
+        .project-description-copy {
+            padding-right: calc(1em + 8px);
+        }
+        .project-description-copy p {
+            margin: 0 0 1.25em;
+            font: inherit;
+        }
+        .project-description-copy p:last-child {
+            margin-bottom: 0;
+        }
+        .similar-projects {
+            margin: 0 6mm 6mm;
+            padding-top: 7.5cm;
+        }
+        .similar-projects h2 {
+            margin: 0 0 5mm;
+            font-weight: 400;
+            text-align: left;
+        }
+        .similar-projects-images {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .similar-projects-images img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .similar-projects-all {
+            grid-column: 2;
+            margin: calc(2.5cm - 16px) 0 0;
+            color: #000;
+            font-weight: 700;
+            text-align: center;
+        }
+        .similar-projects-all a {
+            color: inherit;
+        }
+        @media (max-width: 500px) {
+            .project-description-section {
+                grid-template-columns: 1fr;
+                gap: 1.25em;
+            }
+            .project-description-copy {
+                padding-right: 0;
+            }
+        }
+        </style>
+    </head>
+    <body>
+        <div class="body-content">
+            <div class="navbar-solid-state">
+                <header id="header" class="alt">
+                    <nav class="header-links">
+                        <ul class="header-spread">
+                            <li id="nav-left"><a href="../about.html">ABOUT</a></li>
+                            <li id="nav-center"><a href="../projects.html">PROJECTS</a></li>
+                            <li id="nav-right"><a href="../contact.html">CONTACT</a></li>
+                        </ul>
+                    </nav>
+                </header>
+            </div>
+
+            <section class="image-header">
+                <picture>
+                    <source media="(max-width: 1199px) and (max-aspect-ratio: 3/5)" srcset="../assets/images/Triumph%20%26%20Disaster%202/Mobile%201.jpg">
+                    <source media="(max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-width: 1199px) and (hover: none) and (pointer: coarse)" srcset="../assets/images/Triumph%20%26%20Disaster%202/Mobile%202.jpg">
+                    <img src="../assets/images/Triumph%20%26%20Disaster%202/Header%201.jpg" alt="">
+                </picture>
+            </section>
+            <section class="project-details-section" aria-label="Project details">
+                <div class="project-details-column project-details-client-column">
+                    <span class="project-details-label">Client</span>
+                    <span class="project-details-client">Triumph & Disaster</span>
+                </div>
+                <div class="project-details-column">
+                    <span class="project-details-label">Services</span>
+                    <ul class="project-details-list">
+                        <li>Art Direction</li>
+                        <li>Marketing Strategy</li>
+                        <li>Print</li>
+                        <li>Collateral</li>
+                    </ul>
+                </div>
+                <div class="project-details-column project-details-industry-column">
+                    <span class="project-details-label">Industry</span>
+                    <span>Skincare</span>
+                </div>
+            </section>
+            <section class="project-copy-section match-reference-copy">
+                <p class="project-copy"><span>For over a decade Triumph &amp; Disaster paved</span>
+                    <span>the way in men’s skincare, proudly made locally</span>
+                    <span>celebrating clean and natural ingredients.</span>
+                    <span>The Christmas 2022 campaign needed the</span>
+                    <span>unmistakable tongue in cheek wit of down under.</span></p>
+            </section>
+
+            <section class="project-image-gallery" aria-label="Triumph &amp; Disaster 2 project images">
+                <figure class="landscape-image"><img src="../assets/images/Triumph%20%26%20Disaster%202/TD_4.jpg" alt="Triumph &amp; Disaster project image 4" width="2500" height="1406" loading="lazy" decoding="async"></figure>
+                <figure class="landscape-image"><img src="../assets/images/Triumph%20%26%20Disaster%202/TD_9.jpg" alt="Triumph &amp; Disaster project image 9" width="8256" height="4644" loading="lazy" decoding="async"></figure>
+                <div class="aligned-image-pair" style="grid-template-columns: 0.81175fr 0.79991fr;">
+                    <figure><img src="../assets/images/Triumph%20%26%20Disaster%202/TD_14.gif" alt="Triumph &amp; Disaster project animation 14" width="2100" height="2587" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Triumph%20%26%20Disaster%202/TD_10.JPG" alt="Triumph &amp; Disaster project image 10" width="5213" height="6517" loading="lazy" decoding="async"></figure>
+                </div>
+                <div class="aligned-image-pair" style="grid-template-columns: 0.75008fr 1fr;">
+                    <figure><img src="../assets/images/Triumph%20%26%20Disaster%202/TD_3.jpg" alt="Triumph &amp; Disaster project image 3" width="2500" height="3333" loading="lazy" decoding="async"></figure>
+                    <figure><video autoplay muted loop playsinline preload="metadata" aria-label="Triumph &amp; Disaster campaign video"><source src="../assets/images/Triumph%20%26%20Disaster%202/Release-the-brief.mp4" type="video/mp4"></video></figure>
+                </div>
+                <div class="aligned-image-pair" style="grid-template-columns: 1fr 1.15674fr;">
+                    <figure><img src="../assets/images/Triumph%20%26%20Disaster%202/TD_8.jpg" alt="Triumph &amp; Disaster project image 8" width="2741" height="2741" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Triumph%20%26%20Disaster%202/TD_12.jpg" alt="Triumph &amp; Disaster project image 12" width="2000" height="1729" loading="lazy" decoding="async"></figure>
+                </div>
+                <figure class="landscape-image"><img src="../assets/images/Triumph%20%26%20Disaster%202/TD_6.jpg" alt="Triumph &amp; Disaster project image 6" width="2500" height="1406" loading="lazy" decoding="async"></figure>
+                <figure class="landscape-image"><img src="../assets/images/Triumph%20%26%20Disaster%202/TD_13.gif" alt="Triumph &amp; Disaster project animation 13" width="1200" height="675" loading="lazy" decoding="async"></figure>
+            </section>
+
+            <section class="project-description-section" aria-label="About the project">
+                <div class="project-description-copy">
+                    <p>Understanding a local audience is the difference between a seasonal promotion and a cultural moment. With Christmas anchoring Triumph &amp; Disaster’s Southern Hemisphere retail calendar, the leading men’s skincare and grooming brand needed a summer campaign capable of cutting through peak holiday noise without losing its signature wit. Owning the <em>Release the Brief</em> camapign from ideation to rollout.</p>
+                    <p>Beginning at the product level, the limited-edition ‘Aqua Briefs’ brought the quiet luxury of vintage Italian resort aesthetics to a playful gift with purchase. From there, the campaign’s visual world leaned into the vibrant, retro masculinity of <em>lucha libre</em>, drawing inspiration from classic masked fighters of the past. Bold colour blocking paired with Triumph &amp; Disaster’s existing typography carried this aesthetic seamlessly across street billboards and digital collateral.</p>
+                    <p>Working as Creative Director alongside Paddy Foss and the team at VIVID Creative, we extended this concept into a launch video, featuring our hero, that transformed a classic backyard barbecue into a slow motion, luchador led celebration. Leaning into dry Antipodean humour, the campaign turned a straightforward retail incentive into a cheeky rallying cry, inviting New Zealanders to embrace their 'togs' in a similar fashion our neighbours in Australia already proudly love their <em>budgie smugglers</em>. And for everyone not to take the approaching silly season too seriously.</p>
+                    <p>Every touchpoint balanced Triumph &amp; Disaster’s refined brand equity with unapologetic kitsch and sharp comedic timing. Built to drive both cultural buzz and commercial conversion, the campaign oversold the Aqua Briefs across the AU and NZ markets and sparked unexpected organic demand in the Northern Hemisphere markets USA and Canada.</p>
+                </div>
+                <aside aria-label="Credits">
+                    <span class="project-details-label">Credits</span>
+                    <span>Campaign Photography<br>Paddy Foss</span>
+                    <span style="display:block; margin-top:0.5em;">Campaign Videography<br>VIVID Creative</span>
+                </aside>
+            </section>
+
+            <section class="similar-projects" aria-labelledby="similar-projects-title">
+                <h2 id="similar-projects-title">Similar Projects</h2>
+                <div class="similar-projects-images">
+                    <article class="similar-projects-card">
+                        <a href="triumph-disaster.html"><img src="../assets/images/6..jpg" alt="Triumph &amp; Disaster" loading="lazy" decoding="async"></a>
+                        <p><a href="triumph-disaster.html">Triumph &amp; Disaster</a></p>
+                        <p class="similar-projects-category">Marketing Strategy</p>
+                    </article>
+                    <article class="similar-projects-card">
+                        <div class="similar-projects-image">
+                            <a href="drapers-fabrics.html"><img src="../assets/images/4..jpg" alt="Drapers Fabrics" loading="lazy" decoding="async"></a>
+                            <p class="similar-projects-all"><a href="../gallery.html">All Projects</a></p>
+                        </div>
+                        <p><a href="drapers-fabrics.html">Drapers Fabrics</a></p>
+                        <p class="similar-projects-category">Marketing Strategy</p>
+                    </article>
+                    <article class="similar-projects-card">
+                        <img src="../assets/images/7..jpg" alt="Belle Anne" loading="lazy" decoding="async">
+                        <p>Belle Anne</p>
+                        <p class="similar-projects-category">Brand Ideation</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="footer">
+                <div class="container">
+                    <div class="footer-bottom">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>&copy; Built and designed by Dafna Nimkovsky. <span class="copyright-rights">ALL RIGHTS RESERVED 2026.</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <script src="../assets/js/jquery.min.js"></script>
+        <script src="../assets/js/bootstrap.min.js"></script>
+        <script src="../assets/js/main.js?v=project-copy-spacing-2"></script>
+    </body>
+</html>

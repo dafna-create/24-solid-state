@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Solid State</title>
+        <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/ionicons.min.css">
+        <link href="https://fonts.googleapis.com/css?family=Istok+Web:400,400i,700,700i" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=PT+Sans" rel="stylesheet">
+        <link href="assets/css/main.css?v=mobile-nav-8" rel="stylesheet">
+		<style>
+		.elements-contact-block {
+			min-height: 100vh;
+			width: 100%;
+			background: #f2f2f0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+		}
+		#elements-page-wrapper #footer {
+			background-color: #f2f2f0;
+		}
+		.elements-contact-copy {
+			position: relative;
+			width: 100%;
+			text-align: center;
+			font-family: 'Proto Grotesk Regular', 'Proto Grotesk', sans-serif;
+			font-size: 200px;
+			line-height: 0.78;
+			font-weight: 700;
+			text-transform: lowercase;
+			color: #be6a9b;
+			letter-spacing: 0;
+			cursor: default;
+		}
+		.elements-contact-copy span {
+			display: block;
+		}
+		.cv-options {
+			position: relative;
+			z-index: 2;
+		}
+		.cv-options summary {
+			display: table;
+			position: relative;
+			z-index: 2;
+			margin: 0 auto;
+			list-style: none;
+			cursor: pointer;
+		}
+		.cv-options summary::-webkit-details-marker {
+			display: none;
+		}
+		.cv-options summary:hover {
+			color: #d674a9;
+		}
+		.cv-options summary:focus-visible {
+			outline: 2px solid currentColor !important;
+			outline-offset: 4px;
+		}
+		.cv-options[open] summary {
+			visibility: hidden;
+		}
+		.cv-options[open] ~ span {
+			visibility: hidden;
+		}
+		.cv-backdrop {
+			display: none;
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+			background: #f2f2f0;
+		}
+		.cv-options[open] + .cv-backdrop {
+			display: block;
+		}
+		.elements-contact-copy .cv-links {
+			display: flex;
+			position: absolute;
+			top: 100%;
+			left: 50%;
+			z-index: 2;
+			transform: translateX(-50%);
+			justify-content: center;
+			gap: 0.3em;
+			font-size: clamp(18px, 7vw, 110px);
+			line-height: 1;
+			margin: 0.3em 0;
+			padding: 0.25em 0.4em;
+			white-space: nowrap;
+		}
+		.elements-contact-copy a {
+			color: inherit;
+			text-decoration: none;
+		}
+		.elements-contact-copy a:hover {
+			color: #d674a9 ;
+		}
+		@media (max-width: 1199px) {
+			.elements-contact-block {
+				min-height: 100svh;
+				padding: 90px 16px 24px;
+			}
+			.elements-contact-copy {
+				font-size: min(22vw, max(12px, calc((100vh - 114px) / 4.6)), 200px);
+				font-size: min(22vw, max(12px, calc((100svh - 114px) / 4.6)), 200px);
+				line-height: 1.15;
+			}
+			.elements-contact-copy .cv-links {
+				font-size: clamp(14px, 6vw, 36px);
+			}
+		}
+		@media (max-width: 767px) {
+			.navbar-solid-state .header-spread {
+				display: flex;
+			}
+			.navbar-solid-state .header-spread li {
+				margin: 0;
+			}
+			.navbar-solid-state #header nav a {
+				padding: 0 0.25em;
+				font-size: clamp(10px, 3.8vw, 14px);
+			}
+		}
+		@media (max-width: 767px), (max-width: 1199px) and (hover: none) and (pointer: coarse) {
+			.elements-contact-copy .cv-links {
+				flex-direction: column;
+				align-items: center;
+				font-size: calc(clamp(14px, 6vw, 36px) * 1.90944);
+			}
+			.cv-links > span {
+				display: none;
+			}
+		}
+		@media (max-width: 767px) and (max-height: 360px) and (orientation: landscape),
+			(max-width: 1199px) and (max-height: 360px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+			.elements-contact-copy .cv-links {
+				position: fixed;
+				top: calc(50% + 34px);
+				transform: translate(-50%, -50%);
+				margin: 0;
+				font-size: min(calc(clamp(14px, 6vw, 36px) * 1.90944), max(12px, calc((100vh - 88px) / 2.8)));
+				font-size: min(calc(clamp(14px, 6vw, 36px) * 1.90944), max(12px, calc((100svh - 88px) / 2.8)));
+			}
+		}
+		</style>
+	</head>
+	<body>
+	    <div class="body-content" style="display:none;">
+		    				<!-- Page Wrapper -->
+			<div id="elements-page-wrapper">
+			    <div class="navbar-solid-state">
+			         <!-- Header -->
+					<header id="header" class="alt">
+						<nav class="header-links">
+							<ul class="header-spread">
+								<li id="nav-left"><a href="about.html">ABOUT</a></li>
+								<li id="nav-center"><a href="projects.html">PROJECTS</a></li>
+								<li id="nav-right"><a href="home.html">HOME</a></li>
+							</ul>
+						</nav>
+					</header>
+	    		</div>
+
+			    <section class="elements-contact-block" aria-label="Contact links block">
+			    	<div class="elements-contact-copy">
+			    		<details class="cv-options">
+			    			<summary>cv</summary>
+			    			<div class="cv-links"><a href="assets/files/Dafna%20Nimkovsky%20CV.pdf" target="_blank" rel="noopener noreferrer">cv english</a><span aria-hidden="true">/</span><a href="assets/files/%D7%93%D7%A4%D7%A0%D7%94%20%D7%9E%D7%99%D7%A0%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99%20%D7%A7%D7%95%D7%A8%D7%95%D7%AA%20%D7%94%D7%97%D7%99%D7%99%D7%9D.pdf" target="_blank" rel="noopener noreferrer" aria-label="CV in Hebrew">cv <bdi lang="he">עברית</bdi></a></div>
+			    		</details>
+			    		<div class="cv-backdrop" aria-hidden="true"></div>
+			    		<span><a href="https://www.linkedin.com/in/dafna-nimkovsky-02b97b195/" target="_blank" rel="noopener noreferrer">linkedin</a></span>
+			    		<span><a href="mailto:nimkovsky.dafna@gmail.com?subject=Where%20bold%20begins!">email</a></span>
+			    		<span><a href="tel:+972537929626">mobile</a></span>
+			    	</div>
+			    </section>
+
+			    <section id="footer">
+			    	<div class="container">
+			    		<div class="footer-bottom">
+			    			<div class="row">
+			    				<div class="col-md-12">
+			    					<p>&copy; Built and designed by Dafna Nimkovsky. <span class="copyright-rights">ALL RIGHTS RESERVED 2026.</span></p>
+			    				</div>
+			    			</div>
+			    		</div>
+			    	</div>
+			    </section>
+
+			</div>
+	    </div>
+
+
+
+		<script src="assets/js/jquery.min.js"></script>
+	    <script src="assets/js/bootstrap.min.js"></script>
+	    <script src="assets/js/main.js"></script>
+	    <script>
+	    	const cvOptions = document.querySelector('.cv-options');
+	    	const cvSummary = cvOptions.querySelector('summary');
+	    	document.addEventListener('click', (event) => {
+	    		if (cvOptions.open && !cvSummary.contains(event.target)) {
+	    			window.setTimeout(() => {
+	    				cvOptions.open = false;
+	    			}, 0);
+	    		}
+	    	});
+	    	document.addEventListener('keydown', (event) => {
+	    		if (event.key === 'Escape' && cvOptions.open) {
+	    			cvOptions.open = false;
+	    			cvSummary.focus();
+	    		}
+	    	});
+	    </script>
+	</body>
+</html>

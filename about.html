@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Solid State | About</title>
+        <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/ionicons.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link href="assets/css/main.css?v=mobile-nav-8" rel="stylesheet">
+        <style>
+        .navbar-solid-state {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: transparent;
+            color: #fff;
+        }
+        .navbar-solid-state .header-links {
+            padding: 20px 40px;
+        }
+        .navbar-solid-state .header-spread {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar-solid-state a {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .navbar-solid-state a:hover {
+            color: #000;
+        }
+        .about-page {
+            margin: 0;
+            background-color: #f2f2f0;
+            color: #000;
+        }
+        .about-page #footer {
+            background-color: #f2f2f0;
+        }
+        .about-section {
+            position: relative;
+            height: calc(200vh + 95px);
+            min-height: calc(200vh + 95px);
+            background-color: #f2f2f0;
+            padding-top: 100px;
+        }
+        .about-copy {
+            position: absolute;
+            top: calc(35vh - 10px);
+            left: 175px;
+            right: auto;
+            width: calc(54% - 170px);
+            max-width: calc(54% - 170px);
+            cursor: default;
+            font-family: "Noto Serif", serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-variation-settings: "wdth" 100;
+            font-size: 8px;
+            line-height: 20px;
+            letter-spacing: 0.3px;
+            color: #000;
+        }
+        .about-copy p {
+            font-family: "Noto Serif", serif;
+            font-optical-sizing: auto;
+            font-weight: 350;
+            font-style: normal;
+            font-variation-settings: "wdth" 100;
+            font-size: 13px;
+            line-height: 20px;
+            letter-spacing: 0.2px;
+            cursor: default;
+            margin: 0 0 1.5em 0;
+        }
+        .about-copy a {
+            font-family: "Noto Serif", serif;
+            font-weight: 350;
+            font-size: 13px;
+            letter-spacing: 0.2px;
+            color: #000;
+            text-decoration: underline;
+        }
+        .about-copy a:hover {
+            color: #be6a9b;
+        }
+        .about-services {
+            position: absolute;
+            top: calc(35vh + 450px);
+            left: 175px;
+            right: 175px;
+            width: auto;
+            max-width: none;
+            padding: 24px 28px;
+            box-sizing: border-box;
+            background: rgba(242, 242, 240, 0.72);
+            backdrop-filter: blur(2px);
+            cursor: default;
+        }
+        .about-services-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 18px;
+            align-items: start;
+            transform: scale(0.4);
+            transform-origin: center center;
+            opacity: 0;
+            transition: none;
+            will-change: transform, opacity;
+        }
+        .about-services-column {
+            font-family: "Noto Serif", serif;
+            font-size: 12px;
+            line-height: 1.65;
+            letter-spacing: 0.2px;
+            color: #000;
+            cursor: default;
+        }
+        .about-services-column strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 13px;
+            line-height: 1.35;
+        }
+        .about-image-wrap {
+            position: absolute;
+            left: 175px;
+            right: 175px;
+            top: 0;
+        }
+        .about-image {
+            display: block;
+            margin: 0 0 0 auto;
+            width: 60%;
+            max-width: 60%;
+            height: auto;
+        }
+        .about-title {
+            position: absolute;
+            top: calc(35vh - 10px);
+            right: 175px;
+            left: auto;
+            width: calc(50% - 230px);
+            max-width: calc(50% - 230px);
+            margin: 0;
+            text-align: right;
+            cursor: default;
+            font-family: 'Proto Grotesk Regular', 'Proto Grotesk', sans-serif;
+            font-size: 25px;
+            font-weight: 530;
+            line-height: 1;
+            color: #000;
+            letter-spacing: 0.05em;
+        }
+        @media (max-width: 991px) {
+            .about-title {
+                width: calc(50% - 150px);
+                max-width: calc(50% - 150px);
+            }
+            .about-copy {
+                width: calc(54% - 150px);
+                max-width: calc(54% - 150px);
+                left: 105px;
+                top: calc(50vh - 10px);
+            }
+            .about-title {
+                right: 105px;
+                top: calc(50vh - 10px);
+            }
+            .about-services {
+                left: 105px;
+                right: 105px;
+                width: auto;
+                max-width: none;
+                top: calc(50vh + 450px);
+                padding: 22px 24px;
+            }
+            .about-image-wrap {
+                left: 105px;
+                right: 105px;
+            }
+            .about-services-grid {
+                gap: 14px;
+            }
+        }
+        @media (max-width: 767px) {
+            .about-section {
+                height: auto;
+                min-height: 200vh;
+                padding: calc(max(90px, 50vh - 5cm) + 1.5cm) 24px 120px;
+            }
+            .about-copy,
+            .about-title,
+            .about-services,
+            .about-image-wrap {
+                position: static;
+                width: 100%;
+                max-width: 100%;
+            }
+            .about-title {
+                text-align: right;
+                margin-bottom: 3cm;
+            }
+            .about-copy {
+                font-size: 8px;
+            }
+            .about-services {
+                margin-top: 60px;
+                padding: 20px 18px;
+            }
+            .about-image-wrap {
+                width: calc(100% + 48px);
+                max-width: none;
+                margin-top: calc(60px + 3cm);
+                margin-left: -24px;
+            }
+            .about-image {
+                margin: 0;
+                width: 100%;
+                max-width: none;
+            }
+            .about-services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .about-services-column {
+                font-size: 13px;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .about-services-grid {
+                transition: none;
+                transform: none;
+                opacity: 1;
+            }
+        }
+        </style>
+    </head>
+    <body class="about-page">
+        <div class="navbar-solid-state">
+            <header id="header" class="alt">
+                <nav class="header-links">
+                    <ul class="header-spread">
+                        <li id="nav-left"><a href="home.html">HOME</a></li>
+                        <li id="nav-center"><a href="projects.html">PROJECTS</a></li>
+                        <li id="nav-right"><a href="contact.html">CONTACT</a></li>
+                    </ul>
+                </nav>
+            </header>
+        </div>
+
+        <section class="about-section" aria-label="About Dafna">
+            <h1 class="about-title">ABOUT</h1>
+            <div class="about-copy noto-serif">
+                <p>Dafna is a Tel Aviv-based creative strategist and multidisciplinary designer working across visual identities, print, and digital communication.</p>
+
+                <p>Her practice is built on the pivotal premise to uncover an honest dialogue and deliver ideas at the intersection between strategy and visual expression.</p>
+
+                <p>Her work shapes design systems that challenge convention with discipline pivoting the creative into an intelligent and emotionally resonant calibre. Her work applies the same care across every medium, with results that communicate not just ideas, but evoke emotion.</p>
+
+                <p>Moving fluidly between Creative Strategy, Branding and Marketing, she has built brand identities from the ground up, led performance-driven campaigns, designed engaging systems that scale across touchpoints, and consistentlygrounds craft in strategic intent.</p>
+
+                <p><a href="mailto:nimkovsky.dafna@gmail.com">Get in touch!</a></p>
+            </div>
+
+            <div class="about-services" aria-label="Services and capabilities">
+                <div class="about-services-grid">
+                    <div class="about-services-column"><strong>Brand &amp; Visual<br>Design</strong></div>
+                    <div class="about-services-column">Brand Identity<br>Logo Design<br>Packaging Design<br>Print &amp; Editorial<br>Brand Guidelines<br>Creative Direction</div>
+                    <div class="about-services-column"><strong>Digital Design</strong></div>
+                    <div class="about-services-column">Website Design<br>Website Development<br>Art Direction<br>Campaign Design &amp; Strategy</div>
+                    <div class="about-services-column"><strong>Content &amp; Creative</strong></div>
+                    <div class="about-services-column">Communications<br>Photography<br>Illustration<br>Video editing<br>Social Media Content</div>
+                </div>
+            </div>
+
+            <div class="about-image-wrap" aria-label="About image">
+                <img class="about-image" src="assets/images/01_about.JPG" alt="Portrait image for about section">
+            </div>
+        </section>
+
+        <section id="footer">
+            <div class="container">
+                <div class="footer-bottom">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <p>&copy; Built and designed by Dafna Nimkovsky. <span class="copyright-rights">ALL RIGHTS RESERVED 2026.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+        (function() {
+            var services = document.querySelector('.about-services');
+            var grid = document.querySelector('.about-services-grid');
+            var imageWrap = document.querySelector('.about-image-wrap');
+            if (!services || !grid) return;
+
+            var ticking = false;
+            var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function clamp(value, min, max) {
+                return Math.max(min, Math.min(max, value));
+            }
+
+            function updateServicesScale() {
+                ticking = false;
+
+                if (reducedMotion) {
+                    grid.style.transform = 'none';
+                    grid.style.opacity = '1';
+                    return;
+                }
+
+                var rect = services.getBoundingClientRect();
+                var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+                var startPoint = viewportHeight * 0.85;
+                var endPoint = viewportHeight * 0.35;
+                var progress = clamp((startPoint - rect.top) / (startPoint - endPoint), 0, 1);
+                var scale = 0.4 + (0.6 * progress);
+                var opacity = progress;
+
+                grid.style.transform = 'scale(' + scale.toFixed(3) + ')';
+                grid.style.opacity = opacity.toFixed(3);
+            }
+
+            function updateImagePosition() {
+                if (!imageWrap) return;
+                if (window.innerWidth <= 767) {
+                    imageWrap.style.top = 'auto';
+                    return;
+                }
+                imageWrap.style.top = (services.offsetTop + services.offsetHeight + 170) + 'px';
+            }
+
+            function onScroll() {
+                if (ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(updateServicesScale);
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', function() {
+                onScroll();
+                updateImagePosition();
+            });
+            updateImagePosition();
+            updateServicesScale();
+        })();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Solid State</title>
+        <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/ionicons.min.css">
+        <link href="https://fonts.googleapis.com/css?family=Istok+Web:400,400i,700,700i" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=PT+Sans" rel="stylesheet">
+        <link href="assets/css/main.css?v=mobile-nav-8" rel="stylesheet">
+        <style>
+        /* Homepage top block navigation styling */
+        .homepage-top-block{background-color:#000;color:#fff;min-height:100vh;width:100%;display:flex;align-items:center;padding:0;}
+        .homepage-top-block .container{height:100%;width:100%;max-width:none;display:flex;align-items:center;padding:0 40px;}
+        .homepage-top-block .homepage-nav{display:flex;justify-content:center;width:100%;}
+        .homepage-top-block .homepage-nav-list{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:60px;list-style:none;margin:0;padding:0;}
+        .homepage-top-block .homepage-nav-list li{text-align:center;width:100%;}
+        .homepage-top-block .homepage-nav-list li a{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;}
+        .homepage-top-block .homepage-nav-list a{position:relative;display:inline-block;font-family:'Proto Grotesk Regular','Proto Grotesk',sans-serif;font-size:130px;font-weight:700;line-height:1;color:#fff;text-decoration:none;text-transform:uppercase;overflow:visible;text-align:center;transition:color .4s ease-in-out;}
+        .homepage-top-block .homepage-nav-list a .top-copy,
+        .homepage-top-block .homepage-nav-list a .bottom-copy{display:block;transition:transform .4s ease-in-out, opacity .4s ease-in-out;will-change:transform,opacity;}
+        .homepage-top-block .homepage-nav-list a .top-copy{color:#fff;position:relative;transform:translateY(0);opacity:1;}
+        .homepage-top-block .homepage-nav-list a .bottom-copy{color:inherit;position:absolute;top:0;left:50%;transform:translate(-50%, 12px);opacity:0;white-space:nowrap;}
+        .homepage-top-block .homepage-nav-list a:hover .top-copy{transform:translateY(-5px);opacity:0;}
+        .homepage-top-block .homepage-nav-list a:hover .bottom-copy{transform:translate(-50%, 0);opacity:1;}
+        .homepage-top-block .homepage-nav-list li:nth-child(1) a .bottom-copy{color:#505bc3;}
+        .homepage-top-block .homepage-nav-list li:nth-child(2) a .bottom-copy{color:#603884;}
+        .homepage-top-block .homepage-nav-list li:nth-child(3) a .bottom-copy{color:#d674a9;}
+        .homepage-top-block .homepage-nav-list a:hover{color:inherit;}
+        .navbar-solid-state.hidden{display:none;}
+        #banner {background-color:#000;}
+        @media (max-width:767px){
+            .header-spread{display:block;text-align:center}
+            .header-spread li{margin:6px 0}
+            .homepage-top-block{min-height:100svh;padding:20px 0;}
+            .homepage-top-block .container{padding:0 16px;}
+            .homepage-top-block .homepage-nav-list{gap:clamp(16px,3vh,30px);max-width:100%;}
+            .homepage-top-block .homepage-nav-list a{font-size:min(15vw,15vh,105px);}
+        }
+        </style>
+    </head>
+<body>
+    <div class="body-content" style="display:none;">
+        <div class="navbar-solid-state hidden">
+             <!-- Header hidden on homepage until scroll -->
+            <header id="header" class="alt">
+                <nav class="header-links">
+                    <ul class="header-spread">
+                        <li id="nav-left"><a href="about.html">ABOUT</a></li>
+                        <li id="nav-center"><a href="projects.html">PROJECTS</a></li>
+                        <li id="nav-right"><a href="contact.html">CONTACT</a></li>
+                    </ul>
+                </nav>
+            </header>
+        </div>
+
+        <section class="homepage-top-block">
+            <div class="container">
+                <nav class="homepage-nav">
+                    <ul class="homepage-nav-list">
+                        <li>
+                            <a href="about.html">
+                                <span class="top-copy">WHERE</span>
+                                <span class="bottom-copy">ABOUT</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="projects.html">
+                                <span class="top-copy">BOLD</span>
+                                <span class="bottom-copy">PROJECTS</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="contact.html">
+                                <span class="top-copy">BEGINS</span>
+                                <span class="bottom-copy">CONTACT</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/main.js"></script>
+
+
+</body>
+  
+</html>

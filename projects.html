@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Solid State | Projects</title>
+        <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/ionicons.min.css">
+        <link href="https://fonts.googleapis.com/css?family=Istok+Web:400,400i,700,700i" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=PT+Sans" rel="stylesheet">
+        <link href="assets/css/main.css?v=mobile-banners-10" rel="stylesheet">
+        <style>
+        .navbar-solid-state {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: transparent;
+            color: #fff;
+        }
+        .navbar-solid-state.hidden {
+            display: block !important;
+            visibility: visible !important;
+        }
+        .navbar-solid-state .header-links {
+            padding: 20px 40px;
+        }
+        .navbar-solid-state .header-spread {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar-solid-state a {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .navbar-solid-state a:hover {
+            color: #000;
+        }
+        .navbar-solid-state,
+        .homepage-projects-title,
+        .homepage-projects-title .top-copy,
+        .homepage-projects-title .bottom-copy {
+            cursor: default;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        .homepage-projects-title,
+        .homepage-projects-title .top-copy,
+        .homepage-projects-title .bottom-copy {
+            color: #fff !important;
+        }
+        .homepage-projects-title {
+            font-size: 130px;
+        }
+        @media (max-width: 767px) {
+            .homepage-projects-title {
+                font-size: clamp(36px, 12vw, 80px);
+            }
+        }
+        .homepage-projects-title:hover .top-copy,
+        .homepage-projects-title:hover .bottom-copy {
+            color: #000 !important;
+        }
+        .homepage-top-block {
+            padding-top: 100px;
+        }
+        .all-projects-copy {
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .all-projects-copy:hover {
+            color: #fff !important;
+        }
+        #banner,
+        #banner-secondary {
+            background-color: #f2f2f0 !important;
+            background-image: none !important;
+            overflow: hidden;
+        }
+        #banner .banner-footer,
+        #banner-septenary .banner-footer,
+        #banner-secondary .banner-footer,
+        #banner-tertiary .banner-footer {
+            z-index: 2;
+        }
+        .banner-project-link {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .banner-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
+        #banner-secondary,
+        #banner-secondary h2,
+        #banner-secondary p,
+        #banner-secondary .banner-title,
+        #banner-secondary .banner-subcopy {
+            color: #000 !important;
+        }
+        .projects-duplicate-banner {
+            position: relative;
+            padding: 10em 0 4.75em 0;
+            min-height: 100vh;
+            height: auto;
+            color: #ffffff;
+            background-color: transparent !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: scroll !important;
+        }
+        .projects-duplicate-banner h2 {
+            font-size: 18px !important;
+            margin: 0 !important;
+            line-height: 1.1;
+            max-width: 50%;
+        }
+        .projects-duplicate-banner .banner-footer {
+            position: absolute;
+            left: 30px;
+            right: 30px;
+            bottom: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+        }
+        .projects-duplicate-banner .banner-inline {
+            display: flex;
+            align-items: center;
+        }
+        .projects-duplicate-banner .banner-inline p {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.1;
+            display: flex;
+            align-items: center;
+        }
+        .projects-duplicate-banner .banner-inline .banner-title,
+        .projects-duplicate-banner .banner-inline .banner-subcopy {
+            display: inline-block;
+        }
+        .projects-duplicate-banner .banner-inline .banner-title {
+            margin-right: 40px;
+        }
+        .projects-duplicate-banner .banner-inline .banner-subcopy {
+            font-weight: 400;
+        }
+        #banner-quinary {
+            background-image: url('assets/images/Daf Nimkovsky 4 b.jpg') !important;
+        }
+        #banner-tertiary {
+            background-image: url('assets/images/03_header_image.jpg') !important;
+        }
+        #banner-senary {
+            background-image: url('assets/images/Daf Nimkovsky 4 c.jpg') !important;
+        }
+        #banner-quaternary {
+            background-image: url('assets/images/Daf Nimkovsky 4.jpg') !important;
+        }
+        #banner-octonary {
+            background-image: url('assets/images/02.jpg') !important;
+        }
+        @media (max-width: 767px), (max-width: 1199px) and (hover: none) and (pointer: coarse) {
+            #banner-quinary {
+                background-image: url('assets/images/Daf Nimkovsky 4 b mobile 2.jpg') !important;
+            }
+            #banner-tertiary {
+                background-image: url('assets/images/03_header_image mobile 2.jpg') !important;
+            }
+            #banner-senary {
+                background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url('assets/images/Daf Nimkovsky 4 c mobile 2.jpg') !important;
+            }
+            #banner-quaternary {
+                background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url('assets/images/Daf Nimkovsky 4 mobile 2.jpg') !important;
+            }
+            #banner-octonary {
+                background-image: url('assets/images/02 mobile 1.jpg') !important;
+            }
+            #banner-octonary .banner-title,
+            #banner-octonary .banner-subcopy,
+            #banner-octonary h2 {
+                color: #000;
+            }
+            section#banner,
+            section#banner-secondary,
+            section#banner-tertiary,
+            section.projects-duplicate-banner {
+                min-height: 100svh;
+                background-size: cover !important;
+                background-position: center !important;
+                overflow: hidden;
+            }
+            section.banner-section .banner-video {
+                object-fit: cover !important;
+            }
+            section.banner-section .banner-footer {
+                left: 16px !important;
+                right: 16px !important;
+                bottom: 24px !important;
+                display: flex;
+                flex-direction: column;
+                align-items: center !important;
+                gap: 1cm;
+                padding: 12px 16px;
+                text-align: center;
+            }
+            section.banner-section .banner-inline,
+            section.banner-section .banner-inline p {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+            section.banner-section .banner-inline p {
+                gap: 6px;
+                font-size: clamp(15px, 4vw, 18px) !important;
+                line-height: 1.3 !important;
+            }
+            section.banner-section .banner-inline .banner-title {
+                margin: 0 !important;
+                font-size: calc(clamp(15px, 4vw, 18px) + 15px);
+            }
+            section.banner-section .banner-inline .banner-subcopy {
+                font-size: calc(clamp(15px, 4vw, 18px) + 5px);
+            }
+            section.banner-section .banner-footer h2,
+            section#banner h2,
+            section#banner-secondary h2,
+            section#banner-tertiary h2 {
+                max-width: 100% !important;
+                font-size: calc(clamp(15px, 4vw, 18px) + 5px) !important;
+                line-height: 1.3 !important;
+            }
+            section.banner-section .banner-subcopy,
+            section.banner-section .banner-footer h2 {
+                overflow-wrap: anywhere;
+            }
+            .projects-end-block {
+                height: 100vh !important;
+                height: 100svh !important;
+                min-height: 100svh !important;
+            }
+            .projects-end-block p {
+                padding: 0 16px;
+                font-size: clamp(26.4px, 7.92vw, 50.4px) !important;
+                text-align: center;
+            }
+            .projects-end-block .all-projects-copy {
+                display: block;
+            }
+        }
+        @media (max-width: 767px) and (max-aspect-ratio: 3/5), (max-width: 1199px) and (max-aspect-ratio: 3/5) and (hover: none) and (pointer: coarse) {
+            #banner-quinary {
+                background-image: url('assets/images/Daf Nimkovsky 4 b mobile 1.jpg') !important;
+            }
+            #banner-tertiary {
+                background-image: url('assets/images/03_header_image mobile 1.jpg') !important;
+            }
+            #banner-senary {
+                background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url('assets/images/Daf Nimkovsky 4 c mobile 1.jpg') !important;
+            }
+            #banner-quaternary {
+                background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url('assets/images/Daf Nimkovsky 4 mobile 1.jpg') !important;
+            }
+            #banner-octonary {
+                background-image: url('assets/images/02 mobile 2.jpg') !important;
+            }
+        }
+        </style>
+    </head>
+    <body>
+
+        <div class="body-content">
+            <div class="navbar-solid-state">
+                <header id="header" class="alt">
+                    <nav class="header-links">
+                        <ul class="header-spread">
+                            <li id="nav-left"><a href="about.html">ABOUT</a></li>
+                            <li id="nav-center"><a href="home.html">HOME</a></li>
+                            <li id="nav-right"><a href="contact.html">CONTACT</a></li>
+                        </ul>
+                    </nav>
+                </header>
+            </div>
+
+            <section class="homepage-top-block" style="background-color:#f2f2f0; min-height:100vh; width:100%; display:flex; align-items:center; padding:0;">
+                <div class="container" style="height:100%; width:100%; max-width:none; display:flex; align-items:center; padding:0 40px;">
+                    <nav class="homepage-nav" style="display:flex; justify-content:center; width:100%;">
+                        <ul class="homepage-nav-list" style="display:flex; flex-direction:column; justify-content:center; align-items:center; gap:60px; list-style:none; margin:0; padding:0;">
+                            <li style="text-align:center; width:100%;">
+                                <div class="homepage-projects-title" style="display:inline-flex; flex-direction:column; align-items:center; justify-content:center; position:relative; font-family:'Proto Grotesk Regular','Proto Grotesk',sans-serif; font-weight:700; line-height:1; text-decoration:none; text-transform:uppercase; overflow:visible; text-align:center; transition:color .4s ease-in-out;">
+                                    <span class="top-copy" style="display:block; position:relative; transform:translateY(0); opacity:1;">PROJECTS</span>
+                                    <span class="bottom-copy" style="display:block; position:absolute; top:0; left:50%; transform:translate(-50%, 12px); opacity:0; white-space:nowrap;">PROJECTS</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </section>
+
+            <section id="banner-septenary" class="banner-section projects-duplicate-banner" style="color: #000 !important;">
+                <a class="banner-project-link" href="projects/drapers-fabrics.html" aria-label="Drapers Fabrics project"><video class="banner-video" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true">
+                    <source src="assets/images/Drapers Banner mobile 1.mp4" media="(max-width: 1199px) and (max-aspect-ratio: 3/5)" type="video/mp4">
+                    <source src="assets/images/Drapers Banner mobile 2.mp4" media="(max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-width: 1199px) and (hover: none) and (pointer: coarse)" type="video/mp4">
+                    <source src="assets/images/Drapers Banner.mp4" type="video/mp4">
+                </video></a>
+                <div class="container">
+                    <div class="banner-footer">
+                        <div class="banner-inline">
+                            <p>
+                                <a class="banner-title" href="projects/drapers-fabrics.html" style="color:inherit;text-decoration:none;">Drapers Fabrics</a>
+                                <span class="banner-subcopy letter-animate letter-animate-slow">marketing strategy for the finest fashion fabrics</span>
+                            </p>
+                        </div>
+                        <h2 class="letter-animate letter-animate-slow">Digital Design and Marketing</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section id="banner" class="banner-section">
+                <a class="banner-project-link" href="projects/daf-nimkovsky.html" aria-label="Daf Nimkovsky project"><video id="banner-video-main" class="banner-video" autoplay muted loop playsinline webkit-playsinline preload="auto">
+                    <source src="assets/images/Daf website 1 mobile.mp4" media="(max-width: 767px), (max-width: 1199px) and (hover: none) and (pointer: coarse)" type="video/mp4">
+                    <source src="assets/images/Daf website 1.mp4" type="video/mp4">
+                </video></a>
+                <div class="container">
+                    <div class="banner-footer">
+                        <div class="banner-inline">
+                            <p>
+                                <a class="banner-title" href="projects/daf-nimkovsky.html" style="color:inherit;text-decoration:none;">DAF NIMKOVSKY</a>
+                                <span class="banner-subcopy letter-animate letter-animate-slow">new fashion brand identity to expand the brand’s universe</span>
+                            </p>
+                        </div>
+                        <h2 class="letter-animate letter-animate-slow">Brand, Web Design and Identity</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section id="banner-secondary" class="banner-section">
+                <a class="banner-project-link" href="projects/daf-nimkovsky-2.html" aria-label="Daf Nimkovsky seasonal project"><video class="banner-video" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true">
+                    <source src="assets/images/Zine video mobile.mp4" media="(max-width: 767px), (max-width: 1199px) and (hover: none) and (pointer: coarse)" type="video/mp4">
+                    <source src="assets/images/Zine video.mp4" type="video/mp4">
+                </video></a>
+                <div class="container">
+                    <div class="banner-footer">
+                        <div class="banner-inline">
+                            <p>
+                                <a class="banner-title" href="projects/daf-nimkovsky-2.html" style="color:inherit;text-decoration:none;">DAF NIMKOVSKY</a>
+                                <span class="banner-subcopy letter-animate letter-animate-slow">womenswear seasonal launches encompassing print and other touchpoints</span>
+                            </p>
+                        </div>
+                        <h2 class="letter-animate letter-animate-slow">Publishing, Digital and Web Design</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section id="banner-quinary" class="banner-section projects-duplicate-banner">
+                <a class="banner-project-link" href="projects/triumph-disaster-2.html" aria-label="Triumph &amp; Disaster 2022 project"></a>
+                <div class="container">
+                    <div class="banner-footer">
+                        <div class="banner-inline">
+                            <p>
+                                <a class="banner-title" href="projects/triumph-disaster-2.html" style="color:inherit;text-decoration:none;">Triumph &amp; Disaster</a>
+                                <span class="banner-subcopy letter-animate letter-animate-slow">infamous 'release the brief' christmas campaign</span>
+                            </p>
+                        </div>
+                        <h2 class="letter-animate letter-animate-slow">Creative Direction and Marketing</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section id="banner-tertiary" class="banner-section">
+                <a class="banner-project-link" href="projects/triumph-disaster.html" aria-label="Triumph &amp; Disaster project"></a>
+                <div class="container">
+                    <div class="banner-footer">
+                        <div class="banner-inline">
+                            <p>
+                                <a class="banner-title" href="projects/triumph-disaster.html" style="color:inherit;text-decoration:none;">Triumph &amp; Disaster</a>
+                                <span class="banner-subcopy letter-animate letter-animate-slow">skincare foundry growth strategies</span>
+                            </p>
+                        </div>
+                        <h2 class="letter-animate letter-animate-slow">Digital Design and Marketing</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section id="banner-senary" class="banner-section projects-duplicate-banner">
+                <a class="banner-project-link" href="projects/photography.html" aria-label="Photography project"></a>
+                <div class="container">
+                    <div class="banner-footer">
+                        <div class="banner-inline">
+                            <p>
+                                <span class="banner-title">A node to the analogue</span>
+                                <span class="banner-subcopy letter-animate letter-animate-slow">35mm film photography</span>
+                            </p>
+                        </div>
+                        <h2 class="letter-animate letter-animate-slow">Photography</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section id="banner-quaternary" class="banner-section projects-duplicate-banner" style="color: #000 !important;">
+                <div class="container">
+                    <div class="banner-footer">
+                        <div class="banner-inline">
+                            <p>
+                                <span class="banner-title">Through the looking glass</span>
+                                <span class="banner-subcopy letter-animate letter-animate-slow">grounding craft into visual communications</span>
+                            </p>
+                        </div>
+                        <h2 class="letter-animate letter-animate-slow">Multimedia Design</h2>
+                    </div>
+                
+                </div>
+            </section>
+
+            <section id="banner-octonary" class="banner-section projects-duplicate-banner">
+                <div class="container">
+                    <div class="banner-footer">
+                        <div class="banner-inline">
+                            <p>
+                                <span class="banner-title">MALL HAUL</span>
+                                <span class="banner-subcopy letter-animate letter-animate-slow">introducing a new range for NZ's premium sustainable shopping bags</span>
+                            </p>
+                        </div>
+                        <h2 class="letter-animate letter-animate-slow">Product Design</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section class="homepage-top-block projects-end-block" style="background-color:#f2f2f0; height:calc(100vh - 9cm); min-height:calc(100vh - 9cm); width:100%; padding:0; display:flex; align-items:center; justify-content:center;">
+                <p style="margin:0; font-family:'Proto Grotesk Regular','Proto Grotesk',sans-serif; font-size:50px; font-weight:bold;"><span style="color:#4a4a4a;">CHECK OUT </span><a class="all-projects-copy" href="gallery.html" style="color:#000;">ALL PROJECTS</a></p>
+            </section>
+
+            <section id="footer">
+                <div class="container">
+                    <div class="footer-bottom">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>&copy; Built and designed by Dafna Nimkovsky. <span class="copyright-rights">ALL RIGHTS RESERVED 2026.</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <script src="assets/js/jquery.min.js"></script>
+        <script src="assets/js/bootstrap.min.js"></script>
+        <script src="assets/js/main.js?v=mobile-banners-10"></script>
+        <script>
+        (function() {
+            var video = document.getElementById('banner-video-main');
+            if (!video) return;
+
+            // Restart before the last frames to avoid visible black tail on loop.
+            var loopCutoffSeconds = 0.12;
+
+            video.addEventListener('timeupdate', function() {
+                if (!video.duration || video.duration === Infinity) return;
+                if (video.currentTime >= video.duration - loopCutoffSeconds) {
+                    video.currentTime = 0.05;
+                }
+            });
+        })();
+        </script>
+    </body>
+</html>
