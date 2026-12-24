@@ -220,10 +220,18 @@ $(document).ready(function(){
       });
     }
 
-    $(window).on('scroll resize', function() {
-      updateBannerFooterPosition();
-      updateBannerLetterReveal();
-    });
+    var bannerUpdateScheduled = false;
+    function scheduleBannerUpdate() {
+      if (bannerUpdateScheduled) return;
+      bannerUpdateScheduled = true;
+      window.requestAnimationFrame(function() {
+        bannerUpdateScheduled = false;
+        updateBannerFooterPosition();
+        updateBannerLetterReveal();
+      });
+    }
+
+    $(window).on('scroll resize', scheduleBannerUpdate);
 
     updateBannerFooterPosition();
     $bannerSections.each(function() {
