@@ -65,9 +65,7 @@
             height: 100vh;
         }
         .project-details-section,
-        .project-description-section,
-        .similar-projects h2,
-        .similar-projects-all {
+        .project-description-section {
             color: #000;
             font-family: 'Proto Grotesk Regular', 'Proto Grotesk', sans-serif;
             font-size: clamp(14px, 2.4cqw, 34px);
@@ -252,35 +250,6 @@
         .project-description-copy p:last-child {
             margin-bottom: 0;
         }
-        .similar-projects {
-            margin: 0 6mm 6mm;
-            padding-top: 7.5cm;
-        }
-        .similar-projects h2 {
-            margin: 0 0 5mm;
-            font-weight: 400;
-            text-align: left;
-        }
-        .similar-projects-images {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-        }
-        .similar-projects-images img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-        .similar-projects-all {
-            grid-column: 2;
-            margin: calc(2.5cm - 16px) 0 0;
-            color: #000;
-            font-weight: 700;
-            text-align: center;
-        }
-        .similar-projects-all a {
-            color: inherit;
-        }
         </style>
     </head>
     <body>
@@ -299,9 +268,9 @@
 
             <section class="image-header">
                 <picture>
-                    <source media="(max-width: 1199px) and (max-aspect-ratio: 3/5)" srcset="../assets/images/Photography/Mobile%201.jpg">
-                    <source media="(max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-width: 1199px) and (hover: none) and (pointer: coarse)" srcset="../assets/images/Photography/Mobile%202.jpg">
-                    <img src="../assets/images/Photography/Header%201.jpg" alt="">
+                    <source media="(max-width: 1199px) and (max-aspect-ratio: 3/5)" srcset="../assets/images/Daf%20Nimkovsky%204%20c%20mobile%201.jpg">
+                    <source media="(max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-width: 1199px) and (hover: none) and (pointer: coarse)" srcset="../assets/images/Daf%20Nimkovsky%204%20c%20mobile%202.jpg">
+                    <img src="../assets/images/Daf%20Nimkovsky%204%20c.jpg" alt="">
                 </picture>
             </section>
             <section class="project-details-section" aria-label="Project details">
@@ -332,6 +301,7 @@
             </section>
             <section class="photo-gallery" aria-label="Indonesia photography">
                 <div class="photo-gallery-track" role="region" aria-label="Indonesia photographs, scroll horizontally" tabindex="0">
+                    <figure><img src="../assets/images/12..jpg" alt="35mm film photograph" loading="lazy" decoding="async"></figure>
                     <figure><img src="../assets/images/Photography/Indonesia/000004.JPG" alt="Indonesia photograph 1" loading="lazy" decoding="async"></figure>
                     <figure><img src="../assets/images/Photography/Indonesia/000011.jpeg" alt="Indonesia photograph 2" loading="lazy" decoding="async"></figure>
                     <figure><img src="../assets/images/Photography/Indonesia/000013.jpeg" alt="Indonesia photograph 3" loading="lazy" decoding="async"></figure>
@@ -364,55 +334,184 @@
                     <p><strong>Indonesia</strong><br>Bingin on a good day brings scents of freshly barbecued fish assortments paired with Bintang and beach corn on the cob. Savoured with rolling waves and surfers dancing on the edge of chaos, it’s a smorgasbord of nature in harmony.</p>
                 </div>
             </section>
-            <section class="photo-gallery" aria-label="Philly photography">
-                <div class="photo-gallery-track" role="region" aria-label="Philly photographs, scroll horizontally" tabindex="0">
-                    <figure><img src="../assets/images/Photography/Philly/B000490-R1-15-16.JPG" alt="Philly photograph 1" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-08-9.JPG" alt="Philly photograph 2" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-10-11.JPG" alt="Philly photograph 3" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-15-16.JPG" alt="Philly photograph 4" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-17-18.JPG" alt="Philly photograph 5" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-24-25.JPG" alt="Philly photograph 6" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-29-30.JPG" alt="Philly photograph 7" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-30-31.JPG" alt="Philly photograph 8" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-31-32.JPG" alt="Philly photograph 9" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-35-36.JPG" alt="Philly photograph 10" loading="lazy" decoding="async"></figure>
-                    <figure><img src="../assets/images/Photography/Philly/IMG_1121.JPG" alt="Philly photograph 11" loading="lazy" decoding="async"></figure>
+            <section class="photo-gallery" aria-label="Philippines photography">
+                <div class="photo-gallery-track" role="region" aria-label="Philippines photographs, scroll horizontally" tabindex="0">
+                    <figure><img src="../assets/images/Photography/Phillipines/B000490-R1-15-16.JPG" alt="Philippines photograph 1" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Phillipines/B000491-R1-08-9.JPG" alt="Philippines photograph 2" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Phillipines/B000491-R1-10-11.JPG" alt="Philippines photograph 3" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Phillipines/B000491-R1-15-16.JPG" alt="Philippines photograph 4" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Phillipines/B000491-R1-17-18.JPG" alt="Philippines photograph 5" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Phillipines/B000491-R1-24-25.JPG" alt="Philippines photograph 6" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Phillipines/B000491-R1-29-30.JPG" alt="Philippines photograph 7" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Phillipines/B000491-R1-30-31.JPG" alt="Philippines photograph 8" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Phillipines/B000491-R1-31-32.JPG" alt="Philippines photograph 9" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Phillipines/B000491-R1-35-36.JPG" alt="Philippines photograph 10" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Phillipines/IMG_1121.JPG" alt="Philippines photograph 11" loading="lazy" decoding="async"></figure>
                 </div>
-                <div class="photo-gallery-controls" role="group" aria-label="Philly gallery controls">
+                <div class="photo-gallery-controls" role="group" aria-label="Philippines gallery controls">
                     <button type="button" data-direction="-1">Previous</button>
                     <button type="button" data-direction="1">Next</button>
                 </div>
             </section>
-            <section class="similar-projects" aria-labelledby="similar-projects-title">
-                <h2 id="similar-projects-title">Similar Projects</h2>
-                <div class="similar-projects-images">
-                    <article class="similar-projects-card">
-                        <img src="../assets/images/1..jpg" alt="Rookie Show" loading="lazy" decoding="async">
-                        <p>Rookie Show</p>
-                        <p class="similar-projects-category">Creative Strategy</p>
-                    </article>
-                    <article class="similar-projects-card">
-                        <div class="similar-projects-image">
-                            <a href="daf-nimkovsky-2.html"><img src="../assets/images/3..jpg" alt="Daf Nimkovsky zines" loading="lazy" decoding="async"></a>
-                            <p class="similar-projects-all"><a href="../gallery.html">All Projects</a></p>
-                        </div>
-                        <p><a href="daf-nimkovsky-2.html">Daf Nimkovsky zines</a></p>
-                        <p class="similar-projects-category">Print Publications</p>
-                    </article>
-                    <article class="similar-projects-card">
-                        <img src="../assets/images/8..jpg" alt="Project 8" loading="lazy" decoding="async">
-                        <p>Project 8</p>
-                        <p class="similar-projects-category">Creative Strategy</p>
-                    </article>
+            <section class="project-description-section" aria-label="Philippines">
+                <div class="project-description-copy">
+                    <p><strong>Philippines</strong></p>
                 </div>
             </section>
-
+            <section class="photo-gallery" aria-label="New Zealand photography">
+                <div class="photo-gallery-track" role="region" aria-label="New Zealand photographs, scroll horizontally" tabindex="0">
+                    <figure><img src="../assets/images/Photography/New%20Zealand/000004.JPG" alt="New Zealand photograph 1" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/000006.JPG" alt="New Zealand photograph 2" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/8dd592ef-8f0f-47d0-a51a-af601f5513df.JPG" alt="New Zealand photograph 3" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/9eacf6b2-1935-41e0-aac7-e531498fd85a.JPG" alt="New Zealand photograph 4" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/000010.JPG" alt="New Zealand photograph 5" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/000012.JPG" alt="New Zealand photograph 6" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/000013.JPG" alt="New Zealand photograph 7" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/000014.JPG" alt="New Zealand photograph 8" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/000018.JPG" alt="New Zealand photograph 9" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/000020.JPG" alt="New Zealand photograph 10" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/000021.JPG" alt="New Zealand photograph 11" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/000025%20(1).JPG" alt="New Zealand photograph 12" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/000050.JPG" alt="New Zealand photograph 13" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/398b5a14-a52f-4f10-af69-29968962b21a.JPG" alt="New Zealand photograph 14" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/71124062-cc81-4c0f-b26e-d5327e8916c0.JPG" alt="New Zealand photograph 15" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/c6c1a346-136a-4e7c-b5a6-b48baf135e8d.JPG" alt="New Zealand photograph 16" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/dab4c89c-bdc5-43c6-983d-288e9fa95c74.JPG" alt="New Zealand photograph 17" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/New%20Zealand/ec883a69-22fe-446e-bfc7-3b6b21ae3bfd.JPG" alt="New Zealand photograph 18" loading="lazy" decoding="async"></figure>
+                </div>
+                <div class="photo-gallery-controls" role="group" aria-label="New Zealand gallery controls">
+                    <button type="button" data-direction="-1">Previous</button>
+                    <button type="button" data-direction="1">Next</button>
+                </div>
+            </section>
+            <section class="project-description-section" aria-label="New Zealand">
+                <div class="project-description-copy">
+                    <p><strong>New Zealand</strong></p>
+                </div>
+            </section>
+            <section class="photo-gallery" aria-label="Georgia photography">
+                <div class="photo-gallery-track" role="region" aria-label="Georgia photographs, scroll horizontally" tabindex="0">
+                    <figure><img src="../assets/images/Photography/Georgia/1d725a9e-e595-4a93-a297-2edd1ded3d90.JPG" alt="Georgia photograph 1" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/3b4c59a6-67aa-4879-89c4-83659113e3f6.JPG" alt="Georgia photograph 2" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/3cda6fb4-a7b2-4013-af23-5493e6b741a7.JPG" alt="Georgia photograph 3" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/5c126279-642d-4ee4-ac80-ead7383c2fdc.JPG" alt="Georgia photograph 4" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/6e2c09f2-4849-443f-a62e-7e43da00792d.JPG" alt="Georgia photograph 5" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/7af58657-8d75-4003-bf64-88cf985741c8.JPG" alt="Georgia photograph 6" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/7c045301-dc91-4af2-bbc4-135ec641689e.JPG" alt="Georgia photograph 7" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/70fb2d68-ecda-4e8f-bde0-0500e564373a.JPG" alt="Georgia photograph 8" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/93e5b68e-e54e-41eb-bc68-be1a7045e91d.JPG" alt="Georgia photograph 9" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/199b8230-963f-4a71-b3f9-8641b5760852.jpg" alt="Georgia photograph 10" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/335b7641-70ea-4467-9e27-b8eb356ec7f5.JPG" alt="Georgia photograph 11" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/981ebfb3-f727-46dd-a75b-5bb59bdd7555.JPG" alt="Georgia photograph 12" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/9067afe2-05b5-4a68-b23e-c9065dc9f16c.JPG" alt="Georgia photograph 13" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/53579db2-392f-4b94-96ea-eea645c66ca2.JPG" alt="Georgia photograph 14" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/72903f0a-3382-4cea-aa15-8cf26fd323ee.JPG" alt="Georgia photograph 15" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/5222517a-5f45-4fb2-9753-34c124c3cd26.JPG" alt="Georgia photograph 16" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/91631154-9c0d-4735-91c2-e95cc495c006.JPG" alt="Georgia photograph 17" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/a444cf19-aec0-46cf-b2f7-348e5fd02a56.JPG" alt="Georgia photograph 18" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/a4607b95-77e5-43cc-b0f0-17031551876f.JPG" alt="Georgia photograph 19" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/a5674ffd-0c4f-47df-83eb-3b37faa6746c.jpg" alt="Georgia photograph 20" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/b8de3b19-f232-4fb1-9be0-8ebf94b64529.JPG" alt="Georgia photograph 21" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/b9d0c86a-412f-4c2c-8789-9206b1f3e67a.JPG" alt="Georgia photograph 22" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/c29a032f-0f47-489d-a1ca-a64c5d0e214e.JPG" alt="Georgia photograph 23" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/d0e3cdfc-e4ce-4e5e-8eaa-f6f4cbfb10b1.JPG" alt="Georgia photograph 24" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/d2953e9f-75d6-4e0f-886b-a983f2ccec18.JPG" alt="Georgia photograph 25" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/d27696ff-1751-4e91-85ee-75d8fd709314.JPG" alt="Georgia photograph 26" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/de61f69e-9068-4046-9678-fb18b449f30d.JPG" alt="Georgia photograph 27" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/debe272b-a5c1-448f-b0b5-8b6607b2178e.JPG" alt="Georgia photograph 28" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/df26147b-6b38-4983-8182-f2f9fa953241.JPG" alt="Georgia photograph 29" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Georgia/fa24ced4-d7ec-43ec-ba0e-f9aa546fc8dc.JPG" alt="Georgia photograph 30" loading="lazy" decoding="async"></figure>
+                </div>
+                <div class="photo-gallery-controls" role="group" aria-label="Georgia gallery controls">
+                    <button type="button" data-direction="-1">Previous</button>
+                    <button type="button" data-direction="1">Next</button>
+                </div>
+            </section>
+            <section class="project-description-section" aria-label="Georgia">
+                <div class="project-description-copy">
+                    <p><strong>Georgia</strong></p>
+                </div>
+            </section>
+            <section class="photo-gallery" aria-label="Israel photography">
+                <div class="photo-gallery-track" role="region" aria-label="Israel photographs, scroll horizontally" tabindex="0">
+                    <figure><img src="../assets/images/Photography/Israel/8aca25bc-1d9d-4113-b3dc-0cca2f6436cb.jpg" alt="Israel photograph 1" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Israel/856c292b-82c2-416a-b4fb-9826cb663506.JPG" alt="Israel photograph 2" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Israel/000013480009.jpg" alt="Israel photograph 3" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Israel/000013480031.jpg" alt="Israel photograph 4" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Israel/000013480032.jpg" alt="Israel photograph 5" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Israel/000013480033.jpg" alt="Israel photograph 6" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Israel/000013480034.jpg" alt="Israel photograph 7" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Israel/B001645-R1-00-36A.JPG" alt="Israel photograph 8" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Israel/B001645-R1-03-33A.JPG" alt="Israel photograph 9" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Israel/B001645-R1-08-28A.JPG" alt="Israel photograph 10" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Israel/B001645-R1-11-25A.JPG" alt="Israel photograph 11" loading="lazy" decoding="async"></figure>
+                </div>
+                <div class="photo-gallery-controls" role="group" aria-label="Israel gallery controls">
+                    <button type="button" data-direction="-1">Previous</button>
+                    <button type="button" data-direction="1">Next</button>
+                </div>
+            </section>
+            <section class="project-description-section" aria-label="Israel">
+                <div class="project-description-copy">
+                    <p><strong>Israel</strong></p>
+                </div>
+            </section>
+            <section class="photo-gallery" aria-label="Vietnam photography">
+                <div class="photo-gallery-track" role="region" aria-label="Vietnam photographs, scroll horizontally" tabindex="0">
+                    <figure><img src="../assets/images/Photography/Vietnam/000001%20(1).JPG" alt="Vietnam photograph 1" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Vietnam/000014.JPG" alt="Vietnam photograph 2" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Vietnam/000020%20(1).JPG" alt="Vietnam photograph 3" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Vietnam/000023.JPG" alt="Vietnam photograph 4" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Vietnam/000030.JPG" alt="Vietnam photograph 5" loading="lazy" decoding="async"></figure>
+                </div>
+                <div class="photo-gallery-controls" role="group" aria-label="Vietnam gallery controls">
+                    <button type="button" data-direction="-1">Previous</button>
+                    <button type="button" data-direction="1">Next</button>
+                </div>
+            </section>
+            <section class="project-description-section" aria-label="Vietnam">
+                <div class="project-description-copy">
+                    <p><strong>Vietnam</strong></p>
+                </div>
+            </section>
+            <section class="photo-gallery" aria-label="Australia photography">
+                <div class="photo-gallery-track" role="region" aria-label="Australia photographs, scroll horizontally" tabindex="0">
+                    <figure><img src="../assets/images/Photography/Australia/B001645-R1-19-17A.JPG" alt="Australia photograph 1" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Australia/B001645-R1-30-6A.JPG" alt="Australia photograph 2" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Australia/B001645-R1-31-5A.JPG" alt="Australia photograph 3" loading="lazy" decoding="async"></figure>
+                </div>
+                <div class="photo-gallery-controls" role="group" aria-label="Australia gallery controls">
+                    <button type="button" data-direction="-1">Previous</button>
+                    <button type="button" data-direction="1">Next</button>
+                </div>
+            </section>
+            <section class="project-description-section" aria-label="Australia">
+                <div class="project-description-copy">
+                    <p><strong>Australia</strong></p>
+                </div>
+            </section>
+            <section class="photo-gallery" aria-label="Paris &amp; London photography">
+                <div class="photo-gallery-track" role="region" aria-label="Paris and London photographs, scroll horizontally" tabindex="0">
+                    <figure><img src="../assets/images/Photography/Paris%20%26%20London/IMG_0019.JPG" alt="Paris and London photograph 1" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Paris%20%26%20London/IMG_0022.JPG" alt="Paris and London photograph 2" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Paris%20%26%20London/IMG_4300.JPG" alt="Paris and London photograph 3" loading="lazy" decoding="async"></figure>
+                </div>
+                <div class="photo-gallery-controls" role="group" aria-label="Paris and London gallery controls">
+                    <button type="button" data-direction="-1">Previous</button>
+                    <button type="button" data-direction="1">Next</button>
+                </div>
+            </section>
+            <section class="project-description-section" aria-label="Paris &amp; London">
+                <div class="project-description-copy">
+                    <p><strong>Paris &amp; London</strong></p>
+                </div>
+            </section>
             <section id="footer">
                 <div class="container">
                     <div class="footer-bottom">
                         <div class="row">
                             <div class="col-md-12">
-                                <p>&copy; Built and designed by Dafna Nimkovsky. <span class="copyright-rights">ALL RIGHTS RESERVED 2026.</span></p>
+                                <p>&copy; Built and designed by Dafna Nimkovsky. <span class="copyright-rights">ALL RIGHTS RESERVED 2027.</span></p>
                             </div>
                         </div>
                     </div>
