@@ -337,9 +337,7 @@
             </section>
 
             <section id="banner" class="banner-section">
-                <a class="banner-project-link" href="projects/daf-nimkovsky.html" aria-label="Daf Nimkovsky project"><video id="banner-video-main" class="banner-video" autoplay muted loop playsinline webkit-playsinline preload="auto">
-                    <source src="assets/images/Daf website 1 mobile.mp4" media="(max-width: 767px), (max-width: 1199px) and (hover: none) and (pointer: coarse)" type="video/mp4">
-                    <source src="assets/images/Daf website 1.mp4" type="video/mp4">
+                <a class="banner-project-link" href="projects/daf-nimkovsky.html" aria-label="Daf Nimkovsky project"><video id="banner-video-main" class="banner-video" data-mobile-src="assets/images/Daf website 1 mobile.mp4" data-desktop-src="assets/images/Daf website 1.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto">
                 </video></a>
                 <div class="container">
                     <div class="banner-footer">
@@ -355,9 +353,7 @@
             </section>
 
             <section id="banner-secondary" class="banner-section">
-                <a class="banner-project-link" href="projects/daf-nimkovsky-2.html" aria-label="Daf Nimkovsky seasonal project"><video class="banner-video" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true">
-                    <source src="assets/images/Zine video mobile.mp4" media="(max-width: 767px), (max-width: 1199px) and (hover: none) and (pointer: coarse)" type="video/mp4">
-                    <source src="assets/images/Zine video.mp4" type="video/mp4">
+                <a class="banner-project-link" href="projects/daf-nimkovsky-2.html" aria-label="Daf Nimkovsky seasonal project"><video class="banner-video" data-mobile-src="assets/images/Zine video mobile.mp4" data-desktop-src="assets/images/Zine video.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true">
                 </video></a>
                 <div class="container">
                     <div class="banner-footer">
@@ -468,6 +464,22 @@
         <script src="assets/js/main.js?v=mobile-banners-10"></script>
         <script>
         (function() {
+            var mobileQuery = window.matchMedia('(max-width: 767px), (max-width: 1199px) and (hover: none) and (pointer: coarse)');
+            var videos = document.querySelectorAll('video[data-mobile-src][data-desktop-src]');
+
+            function updateVideoSources() {
+                Array.prototype.forEach.call(videos, function(video) {
+                    var source = mobileQuery.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+                    if (video.getAttribute('src') === source) return;
+                    video.setAttribute('src', source);
+                    video.load();
+                });
+            }
+
+            updateVideoSources();
+            if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', updateVideoSources);
+            else mobileQuery.addListener(updateVideoSources);
+
             var video = document.getElementById('banner-video-main');
             if (!video) return;
 
