@@ -100,6 +100,14 @@
             padding: 0;
             list-style: none;
         }
+        @media (min-width: 768px) {
+            .project-details-section {
+                height: auto;
+                min-height: 0;
+                /* Match the space below the nine-line details on the Daf Nimkovsky page. */
+                padding-bottom: max(0px, calc(70vh - 12mm - 11.25em));
+            }
+        }
         @media (max-width: 700px) {
             .project-details-section {
                 grid-template-columns: 1fr 1fr;
@@ -178,14 +186,64 @@
         .project-image-gallery .landscape-image video {
             aspect-ratio: auto;
         }
-        .project-description-section {
-            margin: 0 6mm 4px;
-            display: grid;
-            grid-template-columns: minmax(0, calc(66.6667% + 3px)) minmax(0, 1fr);
-            font-size: calc(clamp(14px, 2.4cqw, 34px) - 8px);
+        .photo-gallery {
+            background: #f2f2f0;
         }
-        .project-description-copy {
-            padding-right: calc(1em + 8px);
+        .photo-gallery-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            overscroll-behavior-x: contain;
+        }
+        .photo-gallery-track figure {
+            flex: 0 0 100%;
+            aspect-ratio: 3 / 2;
+            margin: 0;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+        .photo-gallery-track img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            .photo-gallery-track.show-scroll-hint figure:nth-child(-n + 2) {
+                animation: photo-scroll-hint 1.5s ease-in-out;
+            }
+            @keyframes photo-scroll-hint {
+                0%, 100% { transform: translateX(0); }
+                40%, 70% { transform: translateX(-2cm); }
+                55% { transform: translateX(-1.7cm); }
+            }
+        }
+        .photo-gallery-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            padding: 10px 6mm;
+        }
+        .photo-gallery-controls button {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #000;
+            font: inherit;
+            cursor: pointer;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .photo-gallery-track {
+                scroll-behavior: auto;
+            }
+        }
+        .project-description-section {
+            margin: 0 6mm 1.5cm;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            font-size: calc(clamp(14px, 2.4cqw, 34px) - 8px);
+            font-style: italic;
         }
         .project-description-copy p {
             margin: 0 0 1.25em;
@@ -223,15 +281,6 @@
         .similar-projects-all a {
             color: inherit;
         }
-        @media (max-width: 500px) {
-            .project-description-section {
-                grid-template-columns: 1fr;
-                gap: 1.25em;
-            }
-            .project-description-copy {
-                padding-right: 0;
-            }
-        }
         </style>
     </head>
     <body>
@@ -263,19 +312,12 @@
                 <div class="project-details-column">
                     <span class="project-details-label">Services</span>
                     <ul class="project-details-list">
-                        <li>Brand architecture</li>
-                        <li>Visual identity</li>
-                        <li>Web design</li>
-                        <li>Creative strategy</li>
-                        <li>Marketing templates</li>
-                        <li>Fashion design</li>
-                        <li>Pattern making</li>
-                        <li>Art Direction</li>
+                        <li>Photography</li>
                     </ul>
                 </div>
                 <div class="project-details-column project-details-industry-column">
                     <span class="project-details-label">Industry</span>
-                    <span>Fashion</span>
+                    <span>Editorial & Travel</span>
                 </div>
             </section>
             <section class="project-copy-section match-reference-copy">
@@ -283,23 +325,64 @@
                     <span>in the practice of meditation,</span>
                     <span>repetition of a task,</span>
                     <span>or craft, is a lost form.</span>
-                    <span>An attempt to capture</span>
-                    <span>these pockets of memory</span>
-                    <span>through 35mm film</span>
+                    <span>These stand as an attempt</span>
+                    <span>to capture these pockets</span>
+                    <span>of memory, through 35mm film</span>
                     <span>photography.</span></p>
             </section>
-            <section class="project-description-section" aria-label="About the project">
-                <div class="project-description-copy">
-                    <p>For over five years, Daf Nimkovsky has built a distinctive practice rooted in quiet empowerment, bringing together considered tailoring and sculptural drape. Drawing on the traditions of Victorian dress as a foundation, the garments manipulate and distort familiar forms into asymmetric silhouettes, reimagining quiet luxury through a lens of restrained opulence for those in search of an authentic signature.</p>
-                    <p>To carry that same devotion to craftsmanship, individuality, and self-assurance across every touchpoint, I developed a considered brand strategy anchored in three core pillars: architecture, art, and nature. This gave the label a clear strategic foundation that translates its design ethos beyond the garment itself.</p>
-                    <p>The resulting visual identity is assertive yet fluid with organic and asymetric silhouettes, establishing a scalable, flexible system across art direction, digital, and print. Romanticism is woven thoughtfully through the typography, palette, and imagery, balanced against a clean, restrained aesthetic. The result is a cohesive brand expression that elevates equity and perception while giving the garments space to speak for themselves.</p>
+            <section class="photo-gallery" aria-label="Indonesia photography">
+                <div class="photo-gallery-track" role="region" aria-label="Indonesia photographs, scroll horizontally" tabindex="0">
+                    <figure><img src="../assets/images/Photography/Indonesia/000004.JPG" alt="Indonesia photograph 1" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/000011.jpeg" alt="Indonesia photograph 2" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/000013.jpeg" alt="Indonesia photograph 3" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/000015.jpeg" alt="Indonesia photograph 4" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/000017.jpeg" alt="Indonesia photograph 5" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/000023.jpeg" alt="Indonesia photograph 6" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/000025.jpeg" alt="Indonesia photograph 7" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/000026.JPG" alt="Indonesia photograph 8" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/000029.JPG" alt="Indonesia photograph 9" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/000038.JPG" alt="Indonesia photograph 10" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/000039.JPG" alt="Indonesia photograph 11" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/000040.JPG" alt="Indonesia photograph 12" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/021be2e9-c9ac-4661-8b4a-2ed70e964f7d.JPG" alt="Indonesia photograph 13" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/04dfb5da-f864-45fe-b5e1-f5ea645cbf7a.JPG" alt="Indonesia photograph 14" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/09782982-8b5b-47a9-a0d1-2e4e2247b33a.JPG" alt="Indonesia photograph 15" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/4a499d8c-45fe-4740-9de6-a8851ca10c47.JPG" alt="Indonesia photograph 16" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/59830680-1a91-4c8c-a193-236128163ece.JPG" alt="Indonesia photograph 17" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/5ba96928-48ef-4fad-bf48-017b472e6f81.JPG" alt="Indonesia photograph 18" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/643ce464-5d3c-4073-9506-1efb965ea88a.JPG" alt="Indonesia photograph 19" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/IMG_9055.JPG" alt="Indonesia photograph 20" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Indonesia/ac52229b-3cd9-4ee8-9615-61ba8148ae44.JPG" alt="Indonesia photograph 21" loading="lazy" decoding="async"></figure>
                 </div>
-                <aside aria-label="Credits">
-                    <span class="project-details-label">Credits</span>
-                    <span>Campaign Photography<br>Josh Szeto</span>
-                </aside>
+                <div class="photo-gallery-controls" role="group" aria-label="Indonesia gallery controls">
+                    <button type="button" data-direction="-1">Previous</button>
+                    <button type="button" data-direction="1">Next</button>
+                </div>
             </section>
-
+            <section class="project-description-section" aria-label="Indonesia">
+                <div class="project-description-copy">
+                    <p><strong>Indonesia</strong><br>Bingin on a good day brings scents of freshly barbecued fish assortments paired with Bintang and beach corn on the cob. Savoured with rolling waves and surfers dancing on the edge of chaos, it’s a smorgasbord of nature in harmony.</p>
+                </div>
+            </section>
+            <section class="photo-gallery" aria-label="Philly photography">
+                <div class="photo-gallery-track" role="region" aria-label="Philly photographs, scroll horizontally" tabindex="0">
+                    <figure><img src="../assets/images/Photography/Philly/B000490-R1-15-16.JPG" alt="Philly photograph 1" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-08-9.JPG" alt="Philly photograph 2" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-10-11.JPG" alt="Philly photograph 3" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-15-16.JPG" alt="Philly photograph 4" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-17-18.JPG" alt="Philly photograph 5" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-24-25.JPG" alt="Philly photograph 6" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-29-30.JPG" alt="Philly photograph 7" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-30-31.JPG" alt="Philly photograph 8" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-31-32.JPG" alt="Philly photograph 9" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Philly/B000491-R1-35-36.JPG" alt="Philly photograph 10" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Photography/Philly/IMG_1121.JPG" alt="Philly photograph 11" loading="lazy" decoding="async"></figure>
+                </div>
+                <div class="photo-gallery-controls" role="group" aria-label="Philly gallery controls">
+                    <button type="button" data-direction="-1">Previous</button>
+                    <button type="button" data-direction="1">Next</button>
+                </div>
+            </section>
             <section class="similar-projects" aria-labelledby="similar-projects-title">
                 <h2 id="similar-projects-title">Similar Projects</h2>
                 <div class="similar-projects-images">
@@ -340,5 +423,42 @@
         <script src="../assets/js/jquery.min.js"></script>
         <script src="../assets/js/bootstrap.min.js"></script>
         <script src="../assets/js/main.js"></script>
+        <script>
+            document.querySelectorAll('.photo-gallery').forEach(function (section) {
+                const gallery = section.querySelector('.photo-gallery-track');
+                let interacted = false;
+                function cancelGalleryHint() {
+                    interacted = true;
+                    gallery.classList.remove('show-scroll-hint');
+                }
+                ['pointerdown', 'wheel', 'keydown'].forEach(function (eventName) {
+                    gallery.addEventListener(eventName, cancelGalleryHint, { once: true });
+                });
+                if ('IntersectionObserver' in window) {
+                    const galleryObserver = new IntersectionObserver(function (entries) {
+                        if (!entries[0].isIntersecting) return;
+                        galleryObserver.disconnect();
+                        const nextImage = gallery.children[1].querySelector('img');
+                        function showHint() {
+                            if (!interacted && gallery.scrollLeft === 0) {
+                                gallery.classList.add('show-scroll-hint');
+                            }
+                        }
+                        if (nextImage.complete && nextImage.naturalWidth) {
+                            showHint();
+                        } else {
+                            nextImage.addEventListener('load', showHint, { once: true });
+                        }
+                    }, { threshold: 0.2 });
+                    galleryObserver.observe(gallery);
+                }
+                section.querySelectorAll('.photo-gallery-controls button').forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        cancelGalleryHint();
+                        gallery.scrollBy({ left: Number(button.dataset.direction) * gallery.clientWidth });
+                    });
+                });
+            });
+        </script>
     </body>
 </html>

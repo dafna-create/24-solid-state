@@ -40,6 +40,18 @@
             .homepage-top-block .homepage-nav-list{gap:clamp(16px,3vh,30px);max-width:100%;}
             .homepage-top-block .homepage-nav-list a{font-size:min(15vw,15vh,105px);}
         }
+        @media (max-width:767px) and (prefers-reduced-motion:no-preference){
+            .homepage-top-block .homepage-nav-list .top-copy{animation:mobile-nav-hide 1.5s;}
+            .homepage-top-block .homepage-nav-list .bottom-copy{animation:mobile-nav-show 1.5s;}
+            .homepage-top-block .homepage-nav-list li:nth-child(2) span{animation-delay:1.5s;}
+            .homepage-top-block .homepage-nav-list li:nth-child(3) span{animation-delay:3s;}
+        }
+        @keyframes mobile-nav-hide{
+            from,to{opacity:0;transform:translateY(-5px);}
+        }
+        @keyframes mobile-nav-show{
+            from,to{opacity:1;transform:translate(-50%,0);}
+        }
         </style>
     </head>
 <body>
