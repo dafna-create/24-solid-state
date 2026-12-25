@@ -280,52 +280,12 @@
             </div>
 
             <section class="image-header">
-                <video autoplay muted loop playsinline preload="auto" poster="../assets/images/Triumph%20%26%20Disaster/Header%201-poster.jpg?v=20261220" aria-hidden="true">
+                <video src="../assets/images/Triumph%20%26%20Disaster/Header%201.mp4?v=20261220" data-responsive-sources autoplay muted loop playsinline preload="auto" aria-hidden="true">
                     <source media="(max-width: 1199px) and (max-aspect-ratio: 3/5)" src="../assets/images/Triumph%20%26%20Disaster/Mobile%201.mp4" type="video/mp4">
                     <source media="(max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-width: 1199px) and (hover: none) and (pointer: coarse)" src="../assets/images/Triumph%20%26%20Disaster/Mobile%202.mp4" type="video/mp4">
                     <source src="../assets/images/Triumph%20%26%20Disaster/Header%201.mp4?v=20261220" type="video/mp4">
-                    <picture>
-                        <source media="(max-width: 1199px) and (max-aspect-ratio: 3/5)" srcset="../assets/images/Triumph%20%26%20Disaster/Mobile%201.gif">
-                        <source media="(max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-width: 1199px) and (hover: none) and (pointer: coarse)" srcset="../assets/images/Triumph%20%26%20Disaster/Mobile%202.gif">
-                        <img src="../assets/images/Triumph%20%26%20Disaster/Header%201.gif?v=20261220" alt="">
-                    </picture>
                 </video>
             </section>
-            <script>
-            (function() {
-                var video = document.querySelector('.image-header video');
-                var sources = Array.prototype.filter.call(video.children, function(child) {
-                    return child.tagName === 'SOURCE';
-                });
-                var resizeFrame;
-
-                function showGif() {
-                    if (video.isConnected) video.replaceWith(video.querySelector('picture'));
-                }
-
-                video.addEventListener('error', showGif);
-                sources[sources.length - 1].addEventListener('error', showGif);
-                Array.prototype.forEach.call(sources, function(source) {
-                    if (!source.media) return;
-                    var query = window.matchMedia(source.media);
-                    function updateSource() {
-                        if (!video.isConnected) return;
-                        window.cancelAnimationFrame(resizeFrame);
-                        resizeFrame = window.requestAnimationFrame(function() {
-                            video.load();
-                        });
-                    }
-                    if (query.addEventListener) query.addEventListener('change', updateSource);
-                    else query.addListener(updateSource);
-                });
-                video.load();
-                var playback = video.play();
-                if (playback) playback.catch(function(error) {
-                    if (error.name === 'NotAllowedError' || error.name === 'NotSupportedError') showGif();
-                    else if (error.name !== 'AbortError') console.error('Header animation could not play:', error);
-                });
-            })();
-            </script>
             <section class="project-details-section" aria-label="Project details">
                 <div class="project-details-column project-details-client-column">
                     <span class="project-details-label">Client</span>
@@ -423,6 +383,6 @@
 
         <script src="../assets/js/jquery.min.js"></script>
         <script src="../assets/js/bootstrap.min.js"></script>
-        <script src="../assets/js/main.js?v=project-copy-spacing-2"></script>
+        <script src="../assets/js/main.js?v=video-loop-1"></script>
     </body>
 </html>

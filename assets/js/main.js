@@ -1,6 +1,107 @@
 /*=-=-==-= navbar-scroll  =-=-=-=====-*/
 
 $(document).ready(function(){
+  var autoplayVideos = document.querySelectorAll('video[autoplay]');
+  if (autoplayVideos.length) {
+    var blockedVideos = [];
+
+    function isVideoVisible(video) {
+      var rect = video.getBoundingClientRect();
+      return !document.hidden && rect.bottom > 0 && rect.top < window.innerHeight &&
+        rect.right > 0 && rect.left < window.innerWidth;
+    }
+
+    function tryVideoPlayback(video) {
+      if (!video.isConnected || !video.paused || !isVideoVisible(video)) return;
+      var playback = video.play();
+      if (playback && playback.catch) {
+        playback.then(function() {
+          blockedVideos = blockedVideos.filter(function(blocked) { return blocked !== video; });
+        }).catch(function(error) {
+          if (error.name === 'AbortError') return;
+          if (blockedVideos.indexOf(video) === -1) {
+            blockedVideos.push(video);
+            console.warn('Automatic video playback failed:', video.currentSrc, error);
+          }
+        });
+      }
+    }
+
+    Array.prototype.forEach.call(autoplayVideos, function(video) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.setAttribute('playsinline', '');
+
+      if (video.hasAttribute('data-responsive-sources')) {
+        var sources = video.querySelectorAll('source[src]');
+        function updateResponsiveSource() {
+          var selected;
+          Array.prototype.some.call(sources, function(source) {
+            if (!source.media || window.matchMedia(source.media).matches) {
+              selected = source.getAttribute('src');
+              return true;
+            }
+            return false;
+          });
+          if (selected && video.getAttribute('src') !== selected) {
+            video.setAttribute('src', selected);
+            video.load();
+            tryVideoPlayback(video);
+          }
+        }
+        Array.prototype.forEach.call(sources, function(source) {
+          if (!source.media) return;
+          var query = window.matchMedia(source.media);
+          if (query.addEventListener) query.addEventListener('change', updateResponsiveSource);
+          else query.addListener(updateResponsiveSource);
+        });
+        updateResponsiveSource();
+      }
+
+      video.addEventListener('error', function() {
+        console.error('Video could not be loaded:', video.currentSrc, video.error);
+      });
+      video.addEventListener('loadeddata', function() { tryVideoPlayback(video); });
+      video.addEventListener('ended', function() {
+        video.currentTime = 0;
+        tryVideoPlayback(video);
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      var videoObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) tryVideoPlayback(entry.target);
+        });
+      });
+      Array.prototype.forEach.call(autoplayVideos, function(video) { videoObserver.observe(video); });
+    } else {
+      Array.prototype.forEach.call(autoplayVideos, tryVideoPlayback);
+      var videoScrollScheduled = false;
+      window.addEventListener('scroll', function() {
+        if (videoScrollScheduled) return;
+        videoScrollScheduled = true;
+        window.requestAnimationFrame(function() {
+          videoScrollScheduled = false;
+          Array.prototype.forEach.call(autoplayVideos, tryVideoPlayback);
+        });
+      });
+    }
+
+    function retryVisibleVideos() {
+      Array.prototype.forEach.call(autoplayVideos, tryVideoPlayback);
+    }
+    document.addEventListener('visibilitychange', retryVisibleVideos);
+    window.addEventListener('pageshow', retryVisibleVideos);
+    function retryBlockedVideos() {
+      blockedVideos.slice().forEach(tryVideoPlayback);
+    }
+    document.addEventListener('pointerdown', retryBlockedVideos);
+    document.addEventListener('touchstart', retryBlockedVideos);
+    document.addEventListener('keydown', retryBlockedVideos);
+  }
+
   var matchedCopy = document.querySelector('.match-reference-copy .project-copy');
   if (matchedCopy) {
     // Measure the original Daf Nimkovsky copy: its flex spacing depends on wrapping.
