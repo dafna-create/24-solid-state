@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Solid State | Mall Haul</title>
+        <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="../assets/css/ionicons.min.css">
+        <link href="https://fonts.googleapis.com/css?family=Istok+Web:400,400i,700,700i" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=PT+Sans" rel="stylesheet">
+        <link href="../assets/css/main.css?v=project-copy-spacing-2" rel="stylesheet">
+        <style>
+        body, .body-content { margin: 0; background-color: #f2f2f0; }
+        .navbar-solid-state {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: transparent;
+            color: #fff;
+        }
+        .navbar-solid-state.hidden {
+            display: block !important;
+            visibility: visible !important;
+        }
+        .navbar-solid-state .header-links {
+            padding: 20px 40px;
+        }
+        .navbar-solid-state .header-spread {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar-solid-state a {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .navbar-solid-state a:hover {
+            color: #000;
+        }
+        .navbar-solid-state,
+        .homepage-projects-title,
+        .homepage-projects-title .top-copy,
+        .homepage-projects-title .bottom-copy {
+            cursor: default;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        .homepage-projects-title,
+        .homepage-projects-title .top-copy,
+        .homepage-projects-title .bottom-copy {
+            color: #fff !important;
+        }
+        .image-header {
+            width: 100%;
+            height: 100vh;
+        }
+        .project-details-section,
+        .project-description-section,
+        .similar-projects h2,
+        .similar-projects-all {
+            color: #000;
+            font-family: 'Proto Grotesk Regular', 'Proto Grotesk', sans-serif;
+            font-size: clamp(14px, 2.4cqw, 34px);
+            line-height: 1.25;
+        }
+        .project-details-section {
+            width: calc(100% - 12mm);
+            height: auto;
+            min-height: 0;
+            padding-bottom: max(0px, calc(70vh - 12mm - 11.25em));
+            margin: 6mm;
+            box-sizing: border-box;
+            container-type: inline-size;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            align-content: start;
+        }
+        .project-details-column {
+            min-width: 0;
+        }
+        .project-details-label {
+            display: block;
+            margin: 0;
+            color: #777;
+        }
+        .project-details-client {
+            font-size: calc(1em + 5px);
+        }
+        .project-details-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        @media (max-width: 700px) {
+            .project-details-section {
+                grid-template-columns: 1fr 1fr;
+                align-content: start;
+            }
+            .project-details-client-column {
+                grid-column: 1 / -1;
+            }
+        }
+        .project-copy-section {
+            width: calc(100% - 12mm);
+            height: calc(75vh - 9mm);
+            min-height: calc(75vh - 9mm);
+            margin: 6mm;
+            box-sizing: border-box;
+            container-type: inline-size;
+            padding: 0;
+            background-color: #f2f2f0;
+            color: #000;
+        }
+        .project-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            font-family: 'Proto Grotesk Regular', 'Proto Grotesk', sans-serif;
+            font-size: calc(clamp(11px, min(4cqw, 7vh - 0.84mm), 75px) + 8px);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+        .project-copy span {
+            display: block;
+            text-align: left;
+            text-align-last: left;
+        }
+        @media (min-width: 768px) {
+            .project-copy-section {
+                height: auto;
+            }
+            .project-copy {
+                height: auto;
+                min-height: calc(75vh - 9mm);
+            }
+        }
+        .project-image-gallery {
+            margin: 6mm 6mm 10px;
+            display: grid;
+            gap: 12px;
+        }
+        .project-image-gallery figure {
+            min-width: 0;
+            margin: 0;
+        }
+        .project-image-gallery .mall-haul-image-pair {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .project-image-gallery img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .project-description-section {
+            margin: 0 6mm 4px;
+            display: grid;
+            grid-template-columns: minmax(0, calc(66.6667% + 3px)) minmax(0, 1fr);
+            font-size: calc(clamp(14px, 2.4cqw, 34px) - 8px);
+        }
+        .project-description-copy {
+            padding-right: calc(1em + 8px);
+        }
+        .project-description-copy p {
+            margin: 0 0 1.25em;
+            font: inherit;
+        }
+        .project-description-copy p:last-child {
+            margin-bottom: 0;
+        }
+        .similar-projects {
+            margin: 0 6mm 6mm;
+            padding-top: 7.5cm;
+        }
+        .similar-projects h2 {
+            margin: 0 0 5mm;
+            font-weight: 400;
+            text-align: left;
+        }
+        .similar-projects-images {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .similar-projects-images img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .similar-projects-all {
+            grid-column: 2;
+            margin: calc(2.5cm - 16px) 0 0;
+            color: #000;
+            font-weight: 700;
+            text-align: center;
+        }
+        .similar-projects-all a {
+            color: inherit;
+        }
+        @media (max-width: 500px) {
+            .project-description-section {
+                grid-template-columns: 1fr;
+                gap: 1.25em;
+            }
+            .project-description-copy {
+                padding-right: 0;
+            }
+        }
+        </style>
+    </head>
+    <body>
+        <div class="body-content">
+            <div class="navbar-solid-state">
+                <header id="header" class="alt">
+                    <nav class="header-links">
+                        <ul class="header-spread">
+                            <li id="nav-left"><a href="../about.html">ABOUT</a></li>
+                            <li id="nav-center"><a href="../projects.html">PROJECTS</a></li>
+                            <li id="nav-right"><a href="../contact.html">CONTACT</a></li>
+                        </ul>
+                    </nav>
+                </header>
+            </div>
+
+            <section class="image-header">
+                <picture>
+                    <source media="(max-width: 1199px) and (max-aspect-ratio: 3/5)" srcset="../assets/images/Mall%20Hall/Mobile%201.jpg">
+                    <source media="(max-width: 767px), (max-width: 1199px) and (orientation: portrait), (max-width: 1199px) and (hover: none) and (pointer: coarse)" srcset="../assets/images/Mall%20Hall/Mobile%202.jpg">
+                    <img src="../assets/images/Mall%20Hall/Header%201.jpg" alt="">
+                </picture>
+            </section>
+            <section class="project-details-section" aria-label="Project details">
+                <div class="project-details-column project-details-client-column">
+                    <span class="project-details-label">Client</span>
+                    <span class="project-details-client">Rethink NZ</span>
+                </div>
+                <div class="project-details-column">
+                    <span class="project-details-label">Services</span>
+                    <ul class="project-details-list">
+                        <li>Brand architecture</li>
+                        <li>Visual identity</li>
+                        <li>Product design</li>
+                    </ul>
+                </div>
+                <div class="project-details-column project-details-industry-column">
+                    <span class="project-details-label">Industry</span>
+                    <span>Fashion</span>
+                </div>
+            </section>
+            <section class="project-copy-section match-reference-copy">
+                <p class="project-copy"><span>Mall Haul by Rethink is a considered</span>
+                    <span>response to keep hands free and feet</span>
+                    <span>moving through a distinctive collection</span>
+                    <span>of street-ready bags designed in New</span>
+                    <span>Zealand.</span></p>
+            </section>
+
+            <section class="project-image-gallery" aria-label="Mall Haul project images">
+                <figure><img src="../assets/images/Mall%20Hall/4.jpg" alt="Mall Haul project image 4" width="1700" height="1153" loading="lazy" decoding="async"></figure>
+                <div class="mall-haul-image-pair">
+                    <figure><img src="../assets/images/Mall%20Hall/2.jpg" alt="Mall Haul project image 2" width="1700" height="2267" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Mall%20Hall/5.jpg" alt="Mall Haul project image 5" width="1700" height="2267" loading="lazy" decoding="async"></figure>
+                </div>
+                <figure><img src="../assets/images/Mall%20Hall/3.jpg" alt="Mall Haul project image 3" width="1700" height="1153" loading="lazy" decoding="async"></figure>
+                <figure><img src="../assets/images/Mall%20Hall/1.jpg" alt="Mall Haul project image 1" width="1700" height="1151" loading="lazy" decoding="async"></figure>
+                <div class="mall-haul-image-pair">
+                    <figure><img src="../assets/images/Mall%20Hall/6.jpg" alt="Mall Haul project image 6" width="1700" height="2267" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Mall%20Hall/7.gif" alt="Mall Haul project animation 7" width="1700" height="2267" loading="lazy" decoding="async"></figure>
+                </div>
+                <div class="mall-haul-image-pair">
+                    <figure><img src="../assets/images/Mall%20Hall/8.jpg" alt="Mall Haul project image 8" width="1700" height="2267" loading="lazy" decoding="async"></figure>
+                    <figure><img src="../assets/images/Mall%20Hall/9.jpg" alt="Mall Haul project image 9" width="1700" height="2267" loading="lazy" decoding="async"></figure>
+                </div>
+            </section>
+
+            <section class="project-description-section" aria-label="About the project">
+                <div class="project-description-copy">
+                    <p>Rethink NZ wanted to introduce a new line envisioned for those who 'explore urban landscapes, and venture to the ends of the Earth'. The project was to create a subsidiary accessories range with it’s own identity, brand guidelines and circular products, to reposition the brand towards a wider audience.</p>
+                    <p>The proposal was to emphasise the bold red colour of the extension line, resulting in a more fun and identifiable range.</p>
+                </div>
+                <aside aria-label="Credits">
+                    <span class="project-details-label">Credits</span>
+                    <span>Campaign Photography<br>Paddy Foss</span>
+                    <span style="display:block; margin-top:0.5em;">Campaign Videography<br>VIVID Creative</span>
+                </aside>
+            </section>
+
+            <section class="similar-projects" aria-labelledby="similar-projects-title">
+                <h2 id="similar-projects-title">Similar Projects</h2>
+                <div class="similar-projects-images">
+                    <article class="similar-projects-card">
+                        <a href="triumph-disaster.html"><img src="../assets/images/6..jpg" alt="Triumph &amp; Disaster" loading="lazy" decoding="async"></a>
+                        <p><a href="triumph-disaster.html">Triumph &amp; Disaster</a></p>
+                        <p class="similar-projects-category">Marketing Strategy</p>
+                    </article>
+                    <article class="similar-projects-card">
+                        <div class="similar-projects-image">
+                            <a href="drapers-fabrics.html"><img src="../assets/images/4..jpg" alt="Drapers Fabrics" loading="lazy" decoding="async"></a>
+                            <p class="similar-projects-all"><a href="../gallery.html">All Projects</a></p>
+                        </div>
+                        <p><a href="drapers-fabrics.html">Drapers Fabrics</a></p>
+                        <p class="similar-projects-category">Marketing Strategy</p>
+                    </article>
+                    <article class="similar-projects-card">
+                        <img src="../assets/images/7..jpg" alt="Belle Anne" loading="lazy" decoding="async">
+                        <p>Belle Anne</p>
+                        <p class="similar-projects-category">Brand Ideation</p>
+                    </article>
+                    <article class="similar-projects-card">
+                        <img src="../assets/images/9..jpg" alt="Rethink NZ" loading="lazy" decoding="async">
+                        <p>Rethink NZ</p>
+                        <p class="similar-projects-category">Product Design</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="footer">
+                <div class="container">
+                    <div class="footer-bottom">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p>&copy; Built and designed by Dafna Nimkovsky. <span class="copyright-rights">ALL RIGHTS RESERVED 2027.</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <script src="../assets/js/jquery.min.js"></script>
+        <script src="../assets/js/bootstrap.min.js"></script>
+        <script src="../assets/js/main.js?v=video-loop-1"></script>
+    </body>
+</html>

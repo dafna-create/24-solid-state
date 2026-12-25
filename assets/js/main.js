@@ -11,8 +11,9 @@ $(document).ready(function(){
         rect.right > 0 && rect.left < window.innerWidth;
     }
 
-    function tryVideoPlayback(video) {
-      if (!video.isConnected || !video.paused || !isVideoVisible(video)) return;
+    function tryVideoPlayback(video, startImmediately) {
+      if (!video.isConnected || !video.paused || document.hidden ||
+          (startImmediately !== true && !isVideoVisible(video))) return;
       var playback = video.play();
       if (playback && playback.catch) {
         playback.then(function() {
@@ -47,7 +48,7 @@ $(document).ready(function(){
           if (selected && video.getAttribute('src') !== selected) {
             video.setAttribute('src', selected);
             video.load();
-            tryVideoPlayback(video);
+            tryVideoPlayback(video, video.hasAttribute('data-start-immediately'));
           }
         }
         Array.prototype.forEach.call(sources, function(source) {
@@ -67,6 +68,7 @@ $(document).ready(function(){
         video.currentTime = 0;
         tryVideoPlayback(video);
       });
+      if (video.hasAttribute('data-start-immediately')) tryVideoPlayback(video, true);
     });
 
     if ('IntersectionObserver' in window) {
@@ -74,7 +76,7 @@ $(document).ready(function(){
         entries.forEach(function(entry) {
           if (entry.isIntersecting) tryVideoPlayback(entry.target);
         });
-      });
+      }, { threshold: [0, 0.01] });
       Array.prototype.forEach.call(autoplayVideos, function(video) { videoObserver.observe(video); });
     } else {
       Array.prototype.forEach.call(autoplayVideos, tryVideoPlayback);
