@@ -5,6 +5,8 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Dafna | Photography</title>
+        <meta property="og:title" content="Photography">
+        <meta name="twitter:title" content="Photography">
         <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="../assets/css/ionicons.min.css">
         <link href="https://fonts.googleapis.com/css?family=Istok+Web:400,400i,700,700i" rel="stylesheet">
@@ -277,6 +279,41 @@
         }
         .project-description-copy p:last-child {
             margin-bottom: 0;
+        }
+        .similar-projects {
+            margin: 0 6mm 6mm;
+            padding-top: 7.5cm;
+        }
+        .similar-projects h2,
+        .similar-projects-all {
+            color: #000;
+            font-family: 'Proto Grotesk Regular', 'Proto Grotesk', sans-serif;
+            font-size: clamp(14px, 2.4cqw, 34px);
+            line-height: 1.25;
+        }
+        .similar-projects h2 {
+            margin: 0 0 5mm;
+            font-weight: 400;
+            text-align: left;
+        }
+        .similar-projects-images {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .similar-projects-images img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .similar-projects-all {
+            grid-column: 2;
+            margin: calc(2.5cm - 16px) 0 0;
+            font-weight: 700;
+            text-align: center;
+        }
+        .similar-projects-all a {
+            color: inherit;
         }
         </style>
     </head>
@@ -553,6 +590,29 @@
             <section class="project-description-section" aria-label="Daf Nimkovsky">
                 <div class="project-description-copy">
                     <p><strong>Daf Nimkovsky</strong><br>The Wabi is an embodiment of your first love—bringing out the best version of you—seamlessly slipping into every aspect of your life, you’re eternally reaching for skin-on-skin contact.</p>
+                </div>
+            </section>
+            <section class="similar-projects" aria-labelledby="similar-projects-title">
+                <h2 id="similar-projects-title">Similar Projects</h2>
+                <div class="similar-projects-images">
+                    <article class="similar-projects-card">
+                        <a href="daf-nimkovsky.html"><img src="../assets/images/dafna-nimkovsky-12.jpg" alt="Daf Nimkovsky" loading="lazy" decoding="async"></a>
+                        <p><a href="daf-nimkovsky.html">Daf Nimkovsky</a></p>
+                        <p class="similar-projects-category">Brand Build</p>
+                    </article>
+                    <article class="similar-projects-card">
+                        <div class="similar-projects-image">
+                            <a href="daf-nimkovsky-2.html"><img src="../assets/images/dafna-nimkovsky-13.jpg" alt="Daf Nimkovsky zines" loading="lazy" decoding="async"></a>
+                            <p class="similar-projects-all"><a href="../gallery.html">All Projects</a></p>
+                        </div>
+                        <p><a href="daf-nimkovsky-2.html">Daf Nimkovsky zines</a></p>
+                        <p class="similar-projects-category">Print Publication</p>
+                    </article>
+                    <article class="similar-projects-card">
+                        <a href="vietnam-zine.html"><img src="../assets/images/dafna-nimkovsky-9.jpg" alt="Vietnam Zine" loading="lazy" decoding="async"></a>
+                        <p><a href="vietnam-zine.html">Vietnam Zine</a></p>
+                        <p class="similar-projects-category">Multimedia design</p>
+                    </article>
                 </div>
             </section>
             <section id="footer">
