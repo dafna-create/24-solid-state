@@ -208,6 +208,33 @@
             height: 100%;
             object-fit: contain;
         }
+        @media (max-width: 767px), (max-width: 1199px) and (hover: none) and (pointer: coarse) {
+            .photo-gallery-track {
+                align-items: center;
+                height: 150vw;
+            }
+            .photo-gallery-track figure {
+                flex: 0 0 auto;
+                display: flex;
+                align-items: center;
+                width: auto;
+                height: 100%;
+                aspect-ratio: auto;
+            }
+            .photo-gallery-track img {
+                width: auto;
+                height: var(--landscape-height, 100%);
+                max-width: none;
+                object-fit: contain;
+            }
+            .photo-gallery-track figure.portrait {
+                width: 100%;
+            }
+            .photo-gallery-track figure.portrait img {
+                width: 100%;
+                height: 100%;
+            }
+        }
         @media (prefers-reduced-motion: no-preference) {
             .photo-gallery-track.show-scroll-hint figure:nth-child(-n + 2) {
                 animation: photo-scroll-hint 1.5s ease-in-out;
@@ -356,7 +383,7 @@
             </section>
             <section class="project-description-section" aria-label="Philippines">
                 <div class="project-description-copy">
-                    <p><strong>Philippines</strong></p>
+                    <p><strong>Philippines</strong><br>A people of pure grins<br>Take no more than what<br>Is needed, a currency of purity<br>Smile<br>It’s all happiness</p>
                 </div>
             </section>
             <section class="photo-gallery" aria-label="New Zealand photography">
@@ -387,7 +414,7 @@
             </section>
             <section class="project-description-section" aria-label="New Zealand">
                 <div class="project-description-copy">
-                    <p><strong>New Zealand</strong></p>
+                    <p><strong>New Zealand</strong><br>Dancing on the edge of chaos</p>
                 </div>
             </section>
             <section class="photo-gallery" aria-label="Georgia photography">
@@ -429,7 +456,7 @@
             </section>
             <section class="project-description-section" aria-label="Georgia">
                 <div class="project-description-copy">
-                    <p><strong>Georgia</strong></p>
+                    <p><strong>Georgia</strong><br>There is no concept of time<br>That of land<br>In the sky<br>Than being present to the glory that is<br>The setting sun</p>
                 </div>
             </section>
             <section class="photo-gallery" aria-label="Israel photography">
@@ -453,7 +480,7 @@
             </section>
             <section class="project-description-section" aria-label="Israel">
                 <div class="project-description-copy">
-                    <p><strong>Israel</strong></p>
+                    <p><strong>Israel</strong><br>I harbour a fascination with windows, my mind running through worlds outside of mine<br>A viewing<br>A window<br>A hole in between branches and leaves looking out towards the colours of a disappearing sun</p>
                 </div>
             </section>
             <section class="photo-gallery" aria-label="Vietnam photography">
@@ -471,7 +498,7 @@
             </section>
             <section class="project-description-section" aria-label="Vietnam">
                 <div class="project-description-copy">
-                    <p><strong>Vietnam</strong></p>
+                    <p><strong>Vietnam</strong><br>Holding on to the analogue, the wonder of the unknown, and fully trusting my intuition to press the shutter at the right moment.</p>
                 </div>
             </section>
             <section class="photo-gallery" aria-label="Australia photography">
@@ -487,7 +514,7 @@
             </section>
             <section class="project-description-section" aria-label="Australia">
                 <div class="project-description-copy">
-                    <p><strong>Australia</strong></p>
+                    <p><strong>Australia</strong><br>Echoes of the sea</p>
                 </div>
             </section>
             <section class="photo-gallery" aria-label="Paris &amp; London photography">
@@ -503,7 +530,7 @@
             </section>
             <section class="project-description-section" aria-label="Paris &amp; London">
                 <div class="project-description-copy">
-                    <p><strong>Paris &amp; London</strong></p>
+                    <p><strong>Paris &amp; London</strong><br>Concept of time through our senses</p>
                 </div>
             </section>
             <section class="photo-gallery" aria-label="Daf Nimkovsky photography">
@@ -545,9 +572,40 @@
         <script src="../assets/js/bootstrap.min.js"></script>
         <script src="../assets/js/main.js"></script>
         <script>
+            const mobileGallery = window.matchMedia('(max-width: 767px), (max-width: 1199px) and (hover: none) and (pointer: coarse)');
             document.querySelectorAll('.photo-gallery').forEach(function (section) {
                 const gallery = section.querySelector('.photo-gallery-track');
+                const images = Array.from(gallery.querySelectorAll('img'));
                 let interacted = false;
+                function updateLandscapeHeights() {
+                    if (!mobileGallery.matches) return;
+                    const portraits = images
+                        .map(function (image, index) { return { image, index }; })
+                        .filter(function (item) {
+                            return item.image.naturalWidth && item.image.naturalWidth <= item.image.naturalHeight;
+                        });
+                    if (!portraits.length) return;
+                    images.forEach(function (image, index) {
+                        if (image.naturalWidth && image.naturalWidth <= image.naturalHeight) return;
+                        const nearest = portraits.reduce(function (closest, portrait) {
+                            return Math.abs(portrait.index - index) <= Math.abs(closest.index - index) ? portrait : closest;
+                        });
+                        const portraitHeight = Math.min(
+                            gallery.clientHeight,
+                            gallery.clientWidth * nearest.image.naturalHeight / nearest.image.naturalWidth
+                        );
+                        image.style.setProperty('--landscape-height', portraitHeight + 'px');
+                    });
+                }
+                window.addEventListener('resize', updateLandscapeHeights);
+                images.forEach(function (image) {
+                    function updateOrientation() {
+                        image.parentElement.classList.toggle('portrait', image.naturalWidth <= image.naturalHeight);
+                        updateLandscapeHeights();
+                    }
+                    if (image.complete && image.naturalWidth) updateOrientation();
+                    else image.addEventListener('load', updateOrientation, { once: true });
+                });
                 function cancelGalleryHint() {
                     interacted = true;
                     gallery.classList.remove('show-scroll-hint');
@@ -576,7 +634,20 @@
                 section.querySelectorAll('.photo-gallery-controls button').forEach(function (button) {
                     button.addEventListener('click', function () {
                         cancelGalleryHint();
-                        gallery.scrollBy({ left: Number(button.dataset.direction) * gallery.clientWidth });
+                        const direction = Number(button.dataset.direction);
+                        if (!mobileGallery.matches) {
+                            gallery.scrollBy({ left: direction * gallery.clientWidth });
+                            return;
+                        }
+                        const figures = gallery.children;
+                        const galleryLeft = gallery.getBoundingClientRect().left;
+                        let current = 0;
+                        for (let i = 1; i < figures.length; i++) {
+                            if (figures[i].getBoundingClientRect().left - galleryLeft > 1) break;
+                            current = i;
+                        }
+                        const next = Math.max(0, Math.min(figures.length - 1, current + direction));
+                        gallery.scrollBy({ left: figures[next].getBoundingClientRect().left - galleryLeft });
                     });
                 });
             });
